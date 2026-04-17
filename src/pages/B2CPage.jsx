@@ -1,0 +1,343 @@
+import React, { useEffect, useState } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+const B2CPage = () => {
+    const primaryGreen = "#225d0b"; // NEIP Brand Green
+    const accentGold = "#fbbf24";
+
+    const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+    const handleMouseMove = (e) => {
+        const x = (window.innerWidth / 2 - e.pageX) / 40;
+        const y = (window.innerHeight / 2 - e.pageY) / 40;
+        setOffset({ x, y });
+    };
+
+    useEffect(() => {
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true,
+        });
+
+        window.addEventListener("mousemove", handleMouseMove);
+        return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, []);
+
+    return (
+        <div className="official-portal-wrapper">
+            {/* Head Banner - Following About Us Structure */}
+            <div className="about-hero-wrapper" style={{ background: "#ffffff" }}>
+                <div className="hero-diagonal-bg" style={{ background: primaryGreen, opacity: 0.08 }}></div>
+
+                <div
+                    className="hero-shape shape-1"
+                    style={{
+                        background: primaryGreen,
+                        opacity: 0.1,
+                        transform: `translate(${offset.x * 0.5}px, ${offset.y * 0.5}px)`,
+                    }}
+                ></div>
+
+                <div className="container position-relative py-5" style={{ zIndex: 5 }}>
+                    <div className="row align-items-center min-vh-70">
+                        <div className="col-lg-7" data-aos="fade-right">
+                            <div className="official-badge-hero mb-3" style={{ color: primaryGreen, borderColor: primaryGreen }}>
+                                <span className="dot-pulse" style={{ background: primaryGreen }}></span> NEIP GLOBAL SOLUTIONS
+                            </div>
+                            <h1 className="official-display-title mb-4">
+                                Global Solutions - <br />
+                                <span style={{ color: primaryGreen }}>B2C</span>
+                            </h1>
+                            <p className="official-lead-text pe-lg-5 mb-0" style={{ color: "#000000" }}>
+                                The NEIP Global Solutions platform is designed to connect Pakistani talent, startups, and businesses with national and international markets. Through structured digital, trade, and e-commerce solutions, NEIP enables organizations and entrepreneurs to scale their operations globally.
+                            </p>
+                        </div>
+                        <div className="col-lg-5 mt-5 mt-lg-0" data-aos="zoom-in">
+                            <div className="hero-frame-clean">
+                                <img
+                                    src="/images/B2C.jpeg"
+                                    alt="NEIP B2C"
+                                    className="img-fluid hero-main-img"
+                                    style={{ maxHeight: "300px", objectFit: "contain" }}
+                                />
+                                <div className="portal-tag" style={{ background: primaryGreen }}>
+                                    <span className="tag-head">B2C PORTAL</span>
+                                    <small>Individual Empowerment</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Main Content Section */}
+            <section className="py-5 bg-white position-relative">
+                <div className="container py-lg-5">
+                    <div className="row align-items-center mb-5">
+                        <div className="col-lg-6 mb-4 mb-lg-0 order-lg-2" data-aos="fade-left">
+                            <div className="ps-lg-5 text-lg-end text-start">
+                                <div className="section-label-green mb-3" style={{ color: primaryGreen }}>BUSINESS-TO-CONSUMER</div>
+                                <h2 className="official-sub-title mb-4" style={{ color: "#000000" }}>
+                                    Helping Individuals & Brands <span style={{ color: primaryGreen }}>Reach Global Customers</span>
+                                </h2>
+                                <p className="text-content-para mb-4" style={{ color: "#000000" }}>
+                                    NEIP B2C Global Solutions empower entrepreneurs, freelancers, and brands to build a strong digital presence and sell directly to consumers worldwide.
+                                </p>
+                                <p className="text-content-para mb-4" style={{ color: "#000000" }}>
+                                    We provide end-to-end support from idea to execution, ensuring sustainable online growth.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="col-lg-6 order-lg-1" data-aos="fade-right">
+                            <div className="image-stack text-center">
+                                <img
+                                    src="/images/B2C.jpeg"
+                                    alt="B2C Growth"
+                                    className="img-fluid rounded-4 shadow-lg p-2 bg-white"
+                                    style={{ border: `1px solid ${primaryGreen}20` }}
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Services Grid */}
+                    <div className="row g-4 mt-5">
+                        <div className="col-12 text-center mb-4">
+                            <h3 className="fw-bold" style={{ color: "#000000" }}>Our B2C Services</h3>
+                        </div>
+
+                        <div className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                            <div className="service-card shadow-sm h-100 p-4 rounded-4 border-0 text-center" style={{ background: `${primaryGreen}08`, borderTop: `4px solid ${primaryGreen}` }}>
+                                <i className="fas fa-store fa-2x mb-3" style={{ color: primaryGreen }}></i>
+                                <h5 className="fw-bold" style={{ color: "#000000" }}>Store Setup</h5>
+                                <p className="small" style={{ color: "#000000" }}>Development, Marketplace onboarding, and logistics guidance.</p>
+                            </div>
+                        </div>
+
+                        <div className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                            <div className="service-card shadow-sm h-100 p-4 rounded-4 border-0 text-center" style={{ background: `${primaryGreen}08`, borderTop: `4px solid ${primaryGreen}` }}>
+                                <i className="fas fa-bullhorn fa-2x mb-3" style={{ color: primaryGreen }}></i>
+                                <h5 className="fw-bold" style={{ color: "#000000" }}>Brand Development</h5>
+                                <p className="small" style={{ color: "#000000" }}>Content, social media strategy, and brand positioning.</p>
+                            </div>
+                        </div>
+
+                        <div className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                            <div className="service-card shadow-sm h-100 p-4 rounded-4 border-0 text-center" style={{ background: `${primaryGreen}08`, borderTop: `4px solid ${primaryGreen}` }}>
+                                <i className="fas fa-rocket fa-2x mb-3" style={{ color: primaryGreen }}></i>
+                                <h5 className="fw-bold" style={{ color: "#000000" }}>Growth Marketing</h5>
+                                <p className="small" style={{ color: "#000000" }}>Performance marketing, SEO, and conversion optimization.</p>
+                            </div>
+                        </div>
+
+                        <div className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                            <div className="service-card shadow-sm h-100 p-4 rounded-4 border-0 text-center" style={{ background: `${primaryGreen}08`, borderTop: `4px solid ${primaryGreen}` }}>
+                                <i className="fas fa-user-graduate fa-2x mb-3" style={{ color: primaryGreen }}></i>
+                                <h5 className="fw-bold" style={{ color: "#000000" }}>Freelancing</h5>
+                                <p className="small" style={{ color: "#000000" }}>Profile building, client acquisition, and project readiness.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Who & Why */}
+                    <div className="row mt-5 pt-5 g-4">
+                        <div className="col-lg-6" data-aos="fade-right">
+                            <div className="p-4 rounded-4 h-100" style={{ background: "#ffffff", border: "1px solid #e2e8f0" }}>
+                                <h4 className="fw-bold mb-4" style={{ color: "#000000" }}>Who Should Choose NEIP B2C</h4>
+                                <ul className="list-unstyled">
+                                    <li className="mb-3 d-flex align-items-center text-dark" style={{ color: "#000000" }}><i className="fas fa-check-circle me-3" style={{ color: primaryGreen }}></i> E-commerce entrepreneurs</li>
+                                    <li className="mb-3 d-flex align-items-center text-dark" style={{ color: "#000000" }}><i className="fas fa-check-circle me-3" style={{ color: primaryGreen }}></i> Freelancers & digital professionals</li>
+                                    <li className="mb-3 d-flex align-items-center text-dark" style={{ color: "#000000" }}><i className="fas fa-check-circle me-3" style={{ color: primaryGreen }}></i> Consumer brands & startups</li>
+                                    <li className="mb-3 d-flex align-items-center text-dark" style={{ color: "#000000" }}><i className="fas fa-check-circle me-3" style={{ color: primaryGreen }}></i> Students and aspiring online sellers</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="col-lg-6" data-aos="fade-left">
+                            <div className="p-4 rounded-4 h-100" style={{ background: `${primaryGreen}10`, border: `1px solid ${primaryGreen}20` }}>
+                                <h4 className="fw-bold mb-4" style={{ color: "#000000" }}>Why NEIP B2C</h4>
+                                <ul className="list-unstyled">
+                                    <li className="mb-3 d-flex align-items-center text-dark" style={{ color: "#000000" }}><i className="fas fa-star me-3" style={{ color: accentGold }}></i> Practical, skill-based support</li>
+                                    <li className="mb-3 d-flex align-items-center"><i className="fas fa-star me-3" style={{ color: accentGold }}></i> Global market exposure</li>
+                                    <li className="mb-3 d-flex align-items-center"><i className="fas fa-star me-3" style={{ color: accentGold }}></i> Structured mentoring & guidance</li>
+                                    <li className="mb-3 d-flex align-items-center"><i className="fas fa-star me-3" style={{ color: accentGold }}></i> Scalable growth pathways</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Footer Card */}
+                    <div className="row mt-5 pt-4">
+                        <div className="col-12" data-aos="zoom-in">
+                            <div className="p-5 rounded-4 text-center text-white" style={{ background: primaryGreen }}>
+                                <h3 className="fw-bold mb-3">Start Your Global Journey Today</h3>
+                                <div className="d-flex justify-content-center gap-4 flex-wrap mt-4">
+                                    <div className="d-flex align-items-center"><i className="fas fa-envelope me-2"></i> b2c@neip.pk</div>
+                                    <div className="d-flex align-items-center"><i className="fas fa-globe me-2"></i> www.neip.pk</div>
+                                </div>
+                                <div className="mt-4 pt-3 border-top border-white">
+                                    <p className="mb-0 small text-white fw-bold" style={{ color: "#ffffff !important", opacity: 1 }}>NEIP Global Solutions – Powering Businesses. Empowering People.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style jsx>{`
+        .official-portal-wrapper {
+          font-family: 'Inter', sans-serif;
+        }
+        .about-hero-wrapper {
+          position: relative;
+          padding: 80px 0;
+          overflow: hidden;
+          min-height: 70vh;
+          display: flex;
+          align-items: center;
+        }
+        .hero-diagonal-bg {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 45%;
+          height: 100%;
+          clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+          z-index: 1;
+        }
+        .hero-shape {
+          position: absolute;
+          width: 300px;
+          height: 300px;
+          border-radius: 50%;
+          top: -100px;
+          right: -100px;
+          z-index: 2;
+        }
+        .official-badge-hero {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background: #ffffff;
+          padding: 6px 14px;
+          border-radius: 2px;
+          font-size: 11px;
+          letter-spacing: 2px;
+          border: 1px solid #edf2f7;
+          font-weight: 600;
+        }
+        .dot-pulse {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+          0% { opacity: 1; }
+          50% { opacity: 0.3; }
+          100% { opacity: 1; }
+        }
+        .official-display-title {
+          font-size: clamp(32px, 5vw, 56px);
+          font-weight: 700;
+          color: #1e293b;
+          line-height: 1.1;
+        }
+        .official-lead-text {
+          font-size: 18px;
+          color: #475569;
+          line-height: 1.8;
+        }
+        .hero-frame-clean {
+          position: relative;
+          background: white;
+          padding: 20px;
+          border-radius: 20px;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        .portal-tag {
+          position: absolute;
+          bottom: 20px;
+          left: -20px;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 12px;
+          box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 1199px) {
+          .about-hero-wrapper { padding: 60px 0; }
+          .hero-diagonal-bg { width: 50%; }
+        }
+        @media (max-width: 991px) {
+          .about-hero-wrapper { min-height: auto; padding: 80px 0 40px; text-align: center; }
+          .hero-diagonal-bg { 
+            width: 100%; 
+            height: 40%; 
+            top: auto; 
+            bottom: 0; 
+            clip-path: polygon(0% 25%, 100% 0%, 100% 100%, 0% 100%); 
+            opacity: 0.12;
+          }
+          .hero-shape { width: 200px; height: 200px; top: -50px; right: -50px; }
+          .official-badge-hero { margin: 0 auto 1.5rem; }
+          .official-display-title { font-size: 2.8rem; margin-bottom: 1.5rem; }
+          .official-lead-text { font-size: 1.1rem; padding-right: 0 !important; margin-bottom: 2rem; }
+          .hero-frame-clean { margin-top: 3rem; max-width: 400px; margin-left: auto; margin-right: auto; }
+          .portal-tag { 
+            left: 50%; 
+            right: auto; 
+            bottom: -15px; 
+            transform: translateX(-50%); 
+            width: 80%; 
+            text-align: center;
+          }
+          .section-label-green { text-align: center; }
+          .official-sub-title { text-align: center; font-size: 2.2rem; }
+          .text-content-para { text-align: center; }
+          .image-stack { margin-top: 3rem; }
+          .ps-lg-5 { padding-left: 0 !important; text-align: center !important; }
+        }
+        @media (max-width: 767px) {
+          .about-hero-wrapper { padding: 60px 0 30px; }
+          .official-display-title { font-size: 2.2rem; }
+          .p-5 { padding: 2.5rem 1.5rem !important; }
+          .service-card { margin-bottom: 1rem; }
+          .portal-tag { width: 90%; padding: 10px 15px; }
+        }
+        @media (max-width: 575px) {
+          .official-display-title { font-size: 1.8rem; }
+          .official-lead-text { font-size: 1rem; }
+          .hero-diagonal-bg { height: 30%; }
+          .portal-tag .tag-head { font-size: 12px; }
+          .portal-tag small { font-size: 10px; }
+        }
+        .tag-head {
+          display: block;
+          font-weight: 700;
+          font-size: 14px;
+          letter-spacing: 1px;
+        }
+        .official-sub-title {
+          font-size: clamp(28px, 3vw, 40px);
+          font-weight: 700;
+          color: #0f172a;
+        }
+        .text-content-para {
+          color: #475569;
+          font-size: 16px;
+          line-height: 1.8;
+        }
+        .service-card {
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+        }
+      `}</style>
+        </div>
+    );
+};
+
+export default B2CPage;
