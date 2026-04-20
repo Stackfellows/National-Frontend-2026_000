@@ -117,8 +117,8 @@ const DigitalPunjab = () => {
           spaceBetween={15}
           navigation={!isMobile}
           breakpoints={{
-            320: { slidesPerView: 1.2, spaceBetween: 10 },
-            576: { slidesPerView: 2.2, spaceBetween: 15 },
+            320: { slidesPerView: 3.2, spaceBetween: 6 },
+            576: { slidesPerView: 3.2, spaceBetween: 10 },
             992: { slidesPerView: 3.2, spaceBetween: 20 },
             1200: { slidesPerView: 4, spaceBetween: 25 },
           }}
@@ -145,7 +145,7 @@ const DigitalPunjab = () => {
                     )}
                   </div>
                 </div>
-                <div className="card-meta p-4">
+                <div className="card-meta p-4 p-md-4">
                   <span className="tag-mini mb-2 d-inline-block">{video.tag}</span>
                   <h6 className="small-title mb-0">{video.title}</h6>
                 </div>
@@ -294,7 +294,7 @@ const DigitalPunjab = () => {
         }
 
         .play-circle {
-          width: 50px; height: 50px;
+          width: 45px; height: 45px;
           background: var(--accent-color);
           border-radius: 50%;
           display: flex;
@@ -344,6 +344,28 @@ const DigitalPunjab = () => {
           .official-section-title { font-size: 28px; }
           .main-broadcast-theater { border-radius: 20px; }
           .official-watermark { top: 15px; left: 15px; }
+
+          /* Mobile Optimizations - Ultra Compact V2 */
+          .card-meta {
+            padding: 6px !important;
+          }
+          .small-title {
+            font-size: 9px !important;
+            line-height: 1.2;
+          }
+          .tag-mini {
+            font-size: 6px !important;
+            margin-bottom: 2px !important;
+            letter-spacing: 0.5px;
+          }
+          .play-circle {
+            width: 24px !important;
+            height: 24px !important;
+            border-width: 1.5px !important;
+          }
+          .play-circle i {
+            font-size: 8px;
+          }
         }
       `}</style>
     </div>

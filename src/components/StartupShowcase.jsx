@@ -92,7 +92,7 @@ const StartupShowcase = () => {
                                     Govt Authenticated
                                 </div>
                             </div>
-                            
+
                             {/* Decorative elements */}
                             <div className="glow-effect"></div>
                             <div className="circle-bg"></div>
@@ -104,17 +104,107 @@ const StartupShowcase = () => {
             <style jsx>{`
                 .startup-showcase-section {
                     padding: 100px 0;
-                    background: linear-gradient(-45deg, #ffffff, #f3f4f6, #ffffff, #f9fafb);
-                    background-size: 400% 400%;
-                    animation: gradientBG 15s ease infinite;
+                    background: 
+                        radial-gradient(
+                            circle at top,
+                            rgba(34, 93, 11, 0.08),
+                            transparent 35%
+                        ),
+                        radial-gradient(
+                            circle at top right,
+                            rgba(201, 162, 39, 0.06),
+                            transparent 30%
+                        ),
+                        #f8fafc;
                     position: relative;
                     overflow: hidden;
                 }
 
-                @keyframes gradientBG {
-                    0% { background-position: 0% 50%; }
-                    50% { background-position: 100% 50%; }
-                    100% { background-position: 0% 50%; }
+                .startup-showcase-section::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image:
+                        linear-gradient(
+                            135deg,
+                            rgba(34, 93, 11, 0.08) 25%,
+                            transparent 25%
+                        ),
+                        linear-gradient(
+                            225deg,
+                            rgba(34, 93, 11, 0.08) 25%,
+                            transparent 25%
+                        ),
+                        linear-gradient(
+                            315deg,
+                            rgba(201, 162, 39, 0.08) 25%,
+                            transparent 25%
+                        ),
+                        linear-gradient(
+                            45deg,
+                            rgba(201, 162, 39, 0.08) 25%,
+                            transparent 25%
+                        );
+                    background-position:
+                        0 0,
+                        20px 0,
+                        20px -20px,
+                        0 -20px;
+                    background-size: 40px 40px;
+                    background-repeat: repeat;
+                    opacity: 1;
+                    pointer-events: none;
+                    z-index: 0;
+                    animation: triangle-shift 8s ease-in-out infinite;
+                }
+
+                /* Overlay gradient for depth & Shine Effect */
+                .startup-showcase-section::after {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background:
+                        linear-gradient(
+                            110deg,
+                            transparent 40%,
+                            rgba(255, 255, 255, 0.4) 45%,
+                            rgba(255, 255, 255, 0.6) 50%,
+                            rgba(255, 255, 255, 0.4) 55%,
+                            transparent 60%
+                        ),
+                        linear-gradient(
+                            180deg,
+                            transparent 0%,
+                            rgba(34, 93, 11, 0.02) 50%,
+                            transparent 100%
+                        );
+                    background-size: 200% 100%, 100% 100%;
+                    background-position: -200% 0, 0 0;
+                    pointer-events: none;
+                    z-index: 0;
+                    animation: shine-sweep 6s infinite linear;
+                    opacity: 0.8;
+                }
+
+                @keyframes shine-sweep {
+                    0% { background-position: -200% 0, 0 0; }
+                    30%, 100% { background-position: 200% 0, 0 0; }
+                }
+
+                @keyframes triangle-shift {
+                    0%,
+                    100% {
+                        transform: translateY(0) rotate(0deg);
+                    }
+                    50% {
+                        transform: translateY(-10px) rotate(2deg);
+                    }
                 }
 
                 .animated-bg-container {
@@ -230,18 +320,19 @@ const StartupShowcase = () => {
                     display: flex;
                     align-items: center;
                     gap: 12px;
-                    padding: 15px;
+                    padding: 15px 20px;
                     background: white;
-                    border-radius: 12px;
-                    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-                    transition: all 0.3s ease;
-                    border: 1px solid #f3f4f6;
+                    border-radius: 16px;
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+                    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                    border: 1px solid rgba(34, 93, 11, 0.05);
+                    position: relative;
                 }
 
                 .benefit-item:hover {
                     transform: translateY(-5px);
                     border-color: ${primaryGreen};
-                    box-shadow: 0 10px 25px rgba(34, 93, 11, 0.1);
+                    box-shadow: 0 20px 40px rgba(34, 93, 11, 0.12);
                 }
 
                 .benefit-icon {
@@ -387,10 +478,19 @@ const StartupShowcase = () => {
                     }
                     .section-lead {
                         margin: 0 auto;
+                        font-size: 16px;
+                        max-width: 90%;
                     }
                     .benefits-grid {
-                        max-width: 500px;
-                        margin: 20px auto;
+                        max-width: 550px;
+                        margin: 30px auto;
+                        gap: 15px;
+                    }
+                    .benefit-item {
+                        padding: 12px 15px;
+                    }
+                    .benefit-text {
+                        font-size: 14px;
                     }
                     .verify-badge {
                         left: 10px;
@@ -403,7 +503,7 @@ const StartupShowcase = () => {
                     .cta-wrapper {
                         display: flex;
                         flex-direction: column;
-                        gap: 20px;
+                        gap: 15px;
                         align-items: center;
                     }
                     .cta-wrapper .ms-3 {
@@ -412,11 +512,47 @@ const StartupShowcase = () => {
                 }
 
                 @media (max-width: 576px) {
-                    .benefits-grid {
-                        grid-template-columns: 1fr;
+                    .official-badge {
+                        font-size: 11px;
+                        padding: 6px 14px;
                     }
                     .section-title {
-                        font-size: 28px;
+                        font-size: 26px;
+                        margin-bottom: 15px;
+                    }
+                    .section-lead {
+                        font-size: 15px;
+                        line-height: 1.6;
+                    }
+                    .benefits-grid {
+                        grid-template-columns: 1fr;
+                        max-width: 100%;
+                        gap: 10px;
+                    }
+                    .benefit-item {
+                        padding: 10px 15px;
+                    }
+                    .apply-btn-premium {
+                        padding: 12px 24px;
+                        font-size: 14px;
+                        width: 100%;
+                        max-width: 260px;
+                        justify-content: center;
+                    }
+                    .floating-badge {
+                        font-size: 11px;
+                        padding: 6px 12px;
+                    }
+                    .verify-badge {
+                        left: 0;
+                        bottom: -5px;
+                    }
+                    .premium-badge {
+                        right: 0;
+                        top: -5px;
+                    }
+                    .learn-more-link {
+                        font-size: 14px;
                     }
                 }
             `}</style>

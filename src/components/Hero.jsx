@@ -8,9 +8,9 @@ import "swiper/css/pagination";
 
 const Hero = () => {
   const heroVideos = [
-    { id: 1, src: "/images/hero1.mp4" },
-    { id: 2, src: "/images/hero2.mp4" },
-    { id: 3, src: "/images/hero3.mp4" },
+    { id: 1, src: "/images/hero-video01.mp4" },
+    { id: 2, src: "/images/hero-video.mp4" },
+    { id: 3, src: "/images/hero-vedeo02.mp4" },
   ];
 
   return (
@@ -113,9 +113,23 @@ const Hero = () => {
           .hero-container { height: 80vh; }
         }
         @media (max-width: 768px) {
-          .hero-container { height: 75vh; }
+          .hero-container { 
+            height: auto !important;
+            aspect-ratio: 16 / 9;
+            min-height: auto !important;
+          }
+          :global(.hero-swiper),
+          :global(.swiper-slide) {
+            height: 100% !important;
+          }
           .video-overlay {
             background: rgba(15, 23, 42, 0.6);
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-container { 
+            aspect-ratio: 16 / 9;
           }
         }
       `}</style>

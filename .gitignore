@@ -21,13 +21,3 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# backend folders
-hunarmand-backend/
-national-backend/
-
-# other
-.env
-output.txt
-test_search.js
-.vscode/
