@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -50,9 +51,12 @@ const B2BPage = () => {
                                 Global Solutions - <br />
                                 <span style={{ color: primaryGreen }}>B2B</span>
                             </h1>
-                            <p className="official-lead-text pe-lg-5 mb-0" style={{ color: "#000000" }}>
+                            <p className="official-lead-text pe-lg-5 mb-4" style={{ color: "#000000" }}>
                                 The NEIP Global Solutions platform is designed to connect Pakistani talent, startups, and businesses with national and international markets. Through structured digital, trade, and e-commerce solutions, NEIP enables organizations and entrepreneurs to scale their operations globally.
                             </p>
+                            <Link to="/apply-global-solution/b2b" className="btn px-4 py-2 fw-bold shadow-sm" style={{ background: primaryGreen, color: "white", borderRadius: "8px", textDecoration: "none" }}>
+                                <i className="fas fa-paper-plane me-2"></i> Apply Now
+                            </Link>
                         </div>
                         <div className="col-lg-5 mt-5 mt-lg-0" data-aos="zoom-in">
                             <div className="hero-frame-clean">
@@ -62,10 +66,6 @@ const B2BPage = () => {
                                     className="img-fluid hero-main-img"
                                     style={{ maxHeight: "300px", objectFit: "contain" }}
                                 />
-                                <div className="portal-tag" style={{ background: primaryGreen }}>
-                                    <span className="tag-head">B2B PORTAL</span>
-                                    <small>Industrial Excellence</small>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -171,7 +171,8 @@ const B2BPage = () => {
                     <div className="row mt-5 pt-4">
                         <div className="col-12" data-aos="zoom-in">
                             <div className="p-5 rounded-4 text-center text-white" style={{ background: `linear-gradient(135deg, ${primaryGreen} 0%, #000000 100%)` }}>
-                                <h3 className="fw-bold mb-3">Get Started with B2B Global Solutions</h3>
+                                <div className="mb-2 text-white-50 small fw-bold text-uppercase letter-spacing-1">Ready to Scale Your Startup?</div>
+                                <h3 className="fw-bold mb-3 text-white" style={{ color: "#ffffff !important" }}>Get Started with B2B Global Solutions</h3>
                                 <div className="d-flex justify-content-center gap-4 flex-wrap mt-4">
                                     <div className="d-flex align-items-center"><i className="fas fa-envelope me-2"></i> b2b@neip.pk</div>
                                     <div className="d-flex align-items-center"><i className="fas fa-globe me-2"></i> www.neip.pk</div>
@@ -191,9 +192,9 @@ const B2BPage = () => {
         }
         .about-hero-wrapper {
           position: relative;
-          padding: 80px 0;
+          padding: 40px 0;
           overflow: hidden;
-          min-height: 70vh;
+          min-height: auto;
           display: flex;
           align-items: center;
         }
@@ -239,15 +240,17 @@ const B2BPage = () => {
           100% { opacity: 1; }
         }
         .official-display-title {
-          font-size: clamp(32px, 5vw, 56px);
-          font-weight: 700;
+          font-size: clamp(28px, 4vw, 46px);
+          font-weight: 600;
           color: #1e293b;
-          line-height: 1.1;
+          line-height: 1.2;
+          letter-spacing: -0.5px;
         }
         .official-lead-text {
-          font-size: 18px;
+          font-size: clamp(15px, 2vw, 17px);
           color: #475569;
-          line-height: 1.8;
+          line-height: 1.7;
+          font-weight: 400;
         }
         .hero-frame-clean {
           position: relative;

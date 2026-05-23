@@ -104,10 +104,7 @@ const AllCourses = () => {
                     alt="NEIP Advanced IT Courses"
                     className="modern-banner-img-glass"
                   />
-                  <div className="floating-badge-glass">
-                    <i className="fa-solid fa-certificate me-2 text-success"></i>
-                    NEIP Certified
-                  </div>
+
                 </div>
               </div>
             </div>
@@ -205,6 +202,7 @@ const AllCourses = () => {
           width: 100%;
           height: 100%;
           z-index: 1;
+          opacity: 0.4;
         }
 
         .banner-overlay {
@@ -213,8 +211,7 @@ const AllCourses = () => {
           left: 0;
           width: 100%;
           height: 100%;
-          /* Solid background as per requirements */
-          background: #225d0b;
+          background: transparent;
           z-index: 2;
         }
 
@@ -475,7 +472,7 @@ const AllCourses = () => {
           .text-start { text-align: center !important; }
           .d-flex.flex-wrap { justify-content: center; }
           /* Updated overlay color for mobile to match theme */
-          .banner-overlay { background: #225d0b; }
+          .banner-overlay { background: transparent; }
           .image-frame-wrapper { margin-top: 40px; }
           .stat-pill { margin-bottom: 10px; }
         }

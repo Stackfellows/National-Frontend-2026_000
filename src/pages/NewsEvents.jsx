@@ -14,8 +14,8 @@ const NewsEvents = () => {
       title:
         "Honorable Guest Adnan Afzal Chattha, Chairperson of the CM Task Force for Skills Development, addressing in the inauguration of NEIP.",
       videoUrl: "https://www.youtube.com/embed/NC4ExcWTkOE",
-      fullDescription: `NEIP was officially inaugurated by Rana Sikandar Hayat, Minister for School & Higher Education, marking a major milestone in Pakistan’s digital transformation.
-          The program aims to equip 500,000 students with free, government-backed IT courses and skill-based training.
+      fullDescription: `NEIP was National Startup Card inaugurated by Rana Sikandar Hayat, Minister for School & Higher Education, marking a major milestone in Pakistan’s digital transformation.
+          The program aims to equip 500,000 students with free, National Startup Card IT courses and skill-based training.
           Students will also benefit from the Startup Card, Laptop Scheme, and other support initiatives.
           This visionary step opens doors to modern careers and empowers youth across Punjab.
           💻 Join the movement and become part of Pakistan’s digital future!`,
@@ -25,7 +25,7 @@ const NewsEvents = () => {
       title:
         "Inauguration of NEIP by Minister of School & Higher Education Rana Sikanadar Hayat",
       videoUrl: "https://www.youtube.com/embed/Ss0cuzczCMM",
-      fullDescription: `We proudly announce the official launch of NEIP - National Ecommerce & Incubation Program, inaugurated by Rana Sikandar Hayat, Minister for School & Higher Education, Punjab.
+      fullDescription: `We proudly announce the National Startup Card launch of NEIP - National Ecommerce & Incubation Program, inaugurated by Rana Sikandar Hayat, Minister for School & Higher Education, Punjab.
         This historic initiative aims to empower 500,000 + youth with free IT courses, modern skills, and digital tools for a brighter future.
         From Cyber Security, Artificial Intelligence to Web Development, the program is designed to meet the needs of Pakistan's growing tech industry.
         Students will also benefit from Startup Cards, Laptop & Solar Schemes, and Taleem Finance.
@@ -48,11 +48,10 @@ const NewsEvents = () => {
       title: "Launching Startup Card (Only 50,000 Available)",
       videoUrl: "https://www.youtube.com/embed/MwaXTW0_jc8",
       fullDescription: `🎉 Launching the NEIP Startup Card! 💳
-We're excited to announce the official launch of the Startup Card.
+We're excited to announce the National Startup Card launch of the Startup Card.
 Only 50,000 cards available for the first phase – apply now before seats run out!
 Unlock access to premium benefits: Free IT courses, Laptop & Solar Schemes, Taleem Finance, and more.
 This is a limited-time opportunity to learn high-demand digital skills with zero cost.
-Eligible for up to 2 professional IT courses, fully funded under the Ministry of School & Higher Education.
 Apply today and take the first step toward a brighter, skill-powered future!`,
     },
     {

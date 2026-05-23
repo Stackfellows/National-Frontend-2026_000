@@ -14,7 +14,7 @@ const Courses = () => {
   // Cards per row logic is now handled exclusively via CSS for better performance
 
   useEffect(() => {
-    AOS.init({ duration: 800, once: false });
+    AOS.init({ duration: 500, once: true, offset: 0 });
   }, []);
 
   // Filter courses based on search term
@@ -287,11 +287,13 @@ const Courses = () => {
         }
 
         .course-title-main {
-          font-size: 18px;
-          font-weight: 500;
+          font-family: 'Montserrat', sans-serif;
+          font-size: 19px;
+          font-weight: 700;
           color: #1a1a1a;
-          margin-bottom: 10px;
-          line-height: 1.4;
+          margin-bottom: 12px;
+          line-height: 1.3;
+          letter-spacing: -0.2px;
         }
 
         .certification-label {

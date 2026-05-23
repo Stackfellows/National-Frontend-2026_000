@@ -25,6 +25,8 @@ import AboutUs from "./pages/AboutUs";
 // Removed unused StartupCard import
 
 import FreeLaptops from "./pages/FreeLaptops";
+import ApplyB2bCard from "./pages/ApplyB2bCard";
+import ApplyB2cCard from "./pages/ApplyB2cCard";
 import FreeSolarPanel from "./pages/FreeSolarPanel";
 import Admissiontest from "./pages/Admissiontest";
 import AdmissionResult from "./pages/AdmissionResult";
@@ -49,7 +51,6 @@ import BusinessStartupCard from "./pages/BusinessStartupCard";
 import StudentStartupCard from "./pages/StudentStartupCard";
 import ApplyBusinessCard from "./pages/ApplyBusinessCard";
 import ApplyStudentCard from "./pages/ApplyStudentCard";
-
 
 function App() {
   return (
@@ -81,6 +82,10 @@ function App() {
                 <Route path="/startup-card" element={<NationalStartupCard />} />
                 <Route path="/startup-card/business" element={<BusinessStartupCard />} />
                 <Route path="/startup-card/student" element={<StudentStartupCard />} />
+                <Route path="/apply-startup-card/student" element={<ApplyStudentCard />} />
+                <Route path="/apply-global-solution/b2b" element={<ApplyB2bCard />} />
+                <Route path="/apply-global-solution/b2c" element={<ApplyB2cCard />} />
+                {/* Default to scholarship page if parameter doesn't match */}
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/free-laptops" element={<FreeLaptops />} />
                 <Route path="/free-solarpanels" element={<FreeSolarPanel />} />

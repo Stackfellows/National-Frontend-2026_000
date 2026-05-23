@@ -2,7 +2,7 @@ import React from "react";
 import TextReveal from "./TextReveal";
 
 const Testimonials = () => {
-  const primaryGreen = "#225d0b"; // Official Deep Green
+  const primaryGreen = "#225d0b"; // National Startup Card Deep Green
 
   return (
     <div className="testimonials-section">
@@ -23,7 +23,7 @@ const Testimonials = () => {
               <p className="govt-para-text">
                 NEIP – National E-Commerce & Incubation Program empowers youth
                 and aspiring entrepreneurs with free digital skills, e-commerce
-                training, and certifications, enabling employment, freelancing,
+                training, and National Startup Card certifications, enabling employment, freelancing,
                 and business creation across Pakistan.
               </p>
 
@@ -182,6 +182,27 @@ const Testimonials = () => {
         .stat-item-simple:hover {
           border-color: ${primaryGreen};
           background: #fcfdfc;
+        }
+
+        .stat-item-simple:first-child {
+          background: ${primaryGreen};
+          border-color: ${primaryGreen};
+        }
+
+        .stat-item-simple:first-child:hover {
+          background: ${primaryGreen};
+          opacity: 0.95;
+          transform: translateY(-3px);
+        }
+
+        .stat-item-simple:first-child .stat-val,
+        .stat-item-simple:first-child .stat-content h6,
+        .stat-item-simple:first-child .stat-content p {
+          color: #ffffff !important;
+        }
+
+        .stat-item-simple:first-child .stat-icon-square {
+          background: rgba(255, 255, 255, 0.2);
         }
 
         .stat-icon-square {

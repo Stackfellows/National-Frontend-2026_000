@@ -1,8 +1,24 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import AntigravityBackground from "../components/AntigravityBackground";
 import { Link } from "react-router-dom";
+import CountUp from "react-countup";
+import { useInView } from "react-intersection-observer";
 import StatCounter from "../components/StatsCounter";
+
+const BusinessStatItem = ({ end, suffix, label }) => {
+    const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+    return (
+        <div className="col-md-4" ref={ref}>
+            <h2 className="display-5 fw-bold mb-0 text-white" style={{ color: "#ffffff !important" }}>
+                {inView ? <CountUp end={end} duration={2.5} separator="," /> : "0"}
+                {suffix}
+            </h2>
+            <p className="text-white-50">{label}</p>
+        </div>
+    );
+};
 
 const BusinessStartupCard = () => {
     const primaryGreen = "#225d0b"; // Official NEIP Green
@@ -30,6 +46,10 @@ const BusinessStartupCard = () => {
             {/* Hero Section */}
             <div className="business-hero position-relative overflow-hidden py-5 d-flex align-items-center">
                 <div className="hero-pattern"></div>
+                {/* Antigravity Particles */}
+                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
+                    <AntigravityBackground />
+                </div>
                 <div className="container position-relative" style={{ zIndex: 2 }}>
                     <div className="row align-items-center g-5">
                         <div className="col-lg-7 text-center text-lg-start" data-aos="fade-right">
@@ -47,12 +67,12 @@ const BusinessStartupCard = () => {
                                 Strategic empowerment for local entrepreneurs. Scale your business with official recognition,
                                 funding opportunities, and national-level incubation support.
                             </p>
-                            <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4">
-                                <Link to="/apply-startup-card/business" className="btn btn-gold btn-lg px-5 py-3 rounded-2 fw-bold shadow-sm d-flex align-items-center">
+                            <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                                <Link to="/apply-startup-card/business" className="btn btn-gold px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold">
                                     Apply Now
                                     <i className="fas fa-arrow-right ms-2 small"></i>
                                 </Link>
-                                <a href="#details" onClick={scrollToBenefits} className="btn btn-white-secondary btn-lg px-5 py-3 rounded-2 shadow-sm">
+                                <a href="#details" onClick={scrollToBenefits} className="btn btn-white-secondary px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold">
                                     Benefits
                                 </a>
                             </div>
@@ -65,7 +85,7 @@ const BusinessStartupCard = () => {
                                 </div>
                                 <div className="mt-4 text-white-50 small">
                                     <i className="fas fa-check-circle text-gold me-2"></i>
-                                    Official SME Recognition of Pakistan
+                                    National Startup Card for Business
                                 </div>
                             </div>
                         </div>
@@ -109,19 +129,17 @@ const BusinessStartupCard = () => {
             {/* Impact Section */}
             <section className="py-5 business-impact-stats">
                 <div className="container">
+                    <div className="text-center mb-5" data-aos="fade-up">
+                        <h2 className="text-white fw-bold display-6">Who Choose Us</h2>
+                    </div>
                     <div className="row text-center text-white g-4">
-                        <div className="col-md-4">
-                            <h2 className="display-5 fw-bold mb-0">1500+</h2>
-                            <p className="text-white-50">Businesses Registered</p>
-                        </div>
-                        <div className="col-md-4">
-                            <h2 className="display-5 fw-bold mb-0">250M+</h2>
-                            <p className="text-white-50">Capital Facilitated (PKR)</p>
-                        </div>
-                        <div className="col-md-4">
-                            <h2 className="display-5 fw-bold mb-0">50+</h2>
-                            <p className="text-white-50">Global Partners</p>
-                        </div>
+                        {[
+                            { end: 1500, suffix: "+", label: "Businesses Registered" },
+                            { end: 250, suffix: "M+", label: "Capital Facilitated (PKR)" },
+                            { end: 50, suffix: "+", label: "Global Partners" }
+                        ].map((stat, i) => (
+                            <BusinessStatItem key={i} {...stat} />
+                        ))}
                     </div>
                 </div>
             </section>
@@ -163,11 +181,11 @@ const BusinessStartupCard = () => {
             {/* CTA Section */}
             <section className="py-5 bg-dark text-white text-center">
                 <div className="container py-4" data-aos="zoom-in">
-                    <h2 className="fw-bold mb-4">Ready to Scale Your Startup?</h2>
+                    <h2 className="fw-bold mb-4 text-white" style={{ color: "#ffffff !important" }}>Ready to Scale Your Startup?</h2>
                     <p className="text-white-50 mb-5 max-w-700 mx-auto">
                         Join the fastest growing entrepreneurial community in Pakistan. Apply for your National Startup Card today.
                     </p>
-                    <Link to="/apply-startup-card/business" className="btn btn-gold btn-lg px-5 py-3 rounded-2 fw-bold shadow">
+                    <Link to="/apply-startup-card/business" className="btn btn-gold px-4 py-2 rounded-pill fw-bold shadow">
                         Apply Now
                     </Link>
                 </div>
@@ -178,8 +196,8 @@ const BusinessStartupCard = () => {
             <style jsx>{`
                 .business-hero {
                     background: ${primaryGreen};
-
-                    min-height: 80vh;
+                    min-height: 60vh;
+                    padding: 60px 0;
                 }
                 .hero-pattern {
                     position: absolute;
@@ -200,53 +218,71 @@ const BusinessStartupCard = () => {
                 }
                 .text-gold { color: ${accentGold}; }
                 .btn-gold {
-                    background-color: #1a5d1a;
-                    color: white;
+                    background: linear-gradient(135deg, #C9A227 0%, #D4AF37 100%);
+                    color: #000;
                     border: none;
-                    transition: all 0.3s ease;
                     letter-spacing: 0.5px;
-                    font-weight: 600;
+                    font-size: 1rem;
+                    font-weight: 700 !important;
+                    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
                     text-transform: uppercase;
                 }
                 .btn-gold:hover {
-                    background-color: #144a14;
-                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                    background: linear-gradient(135deg, #D4AF37 0%, #E6C252 100%);
                     transform: translateY(-3px);
-                    color: white;
+                    box-shadow: 0 8px 15px rgba(201, 162, 39, 0.4);
+                    color: #000;
                 }
                 .btn-white-secondary {
-                    background-color: #f8f9fa;
-                    color: #1a5d1a;
+                    background: #ffffff;
+                    color: #225d0b !important;
                     border: none;
-                    font-weight: 600;
-                    transition: all 0.3s ease;
+                    font-size: 1rem;
+                    font-weight: 700 !important;
+                    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
                     text-transform: uppercase;
                 }
                 .btn-white-secondary:hover {
-                    background-color: #e9ecef;
+                    background: #f8f9fa;
                     transform: translateY(-3px);
-                    color: #144a14;
-                    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                    color: #144a14 !important;
+                    box-shadow: 0 8px 15px rgba(255, 255, 255, 0.3);
                 }
                 .business-card-glass {
                     position: relative;
-                    padding: 15px;
-                    background: rgba(255, 255, 255, 0.05);
-                    backdrop-filter: blur(10px);
-                    border-radius: 20px;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
-                    box-shadow: 0 40px 60px rgba(0,0,0,0.4);
+                    padding: 20px;
+                    background: rgba(255, 255, 255, 0.05); /* Frosted glass base */
+                    backdrop-filter: blur(15px);
+                    border-radius: 24px;
+                    border: 1px solid rgba(255, 255, 255, 0.4); /* Glass-white border */
+                    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+                    transition: all 0.5s ease;
+                    z-index: 1;
                 }
+
+                .business-card-glass:hover {
+                    transform: translateY(-10px) scale(1.02);
+                    box-shadow: 0 35px 70px rgba(0,0,0,0.6);
+                    border-color: rgba(255, 255, 255, 0.6);
+                }
+
                 .card-shine {
                     position: absolute;
                     inset: 0;
-                    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%);
-                    animation: shine 5s infinite linear;
+                    background: linear-gradient(
+                        120deg, 
+                        transparent 30%, 
+                        rgba(255,255,255,0.2) 45%, 
+                        rgba(255,255,255,0.2) 55%, 
+                        transparent 70%
+                    );
+                    animation: shine 4s infinite ease-in-out;
                     pointer-events: none;
+                    z-index: 2;
                 }
                 @keyframes shine {
-                    0% { transform: translateX(-100%); }
-                    100% { transform: translateX(100%); }
+                    0% { transform: translateX(-150%) skewX(-25deg); }
+                    100% { transform: translateX(150%) skewX(-25deg); }
                 }
                 .hover-border-gold:hover {
                     border-bottom-color: ${accentGold} !important;

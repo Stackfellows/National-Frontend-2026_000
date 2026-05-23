@@ -54,7 +54,7 @@ const Instructors = () => {
           {/* Right Side: Simple Feature List */}
           <div className="col-lg-5 order-1 order-lg-2">
             <div className="govt-features-list">
-              <div className="feature-item-simple">
+              <div className="feature-item-simple mentorship-box">
                 <div className="feature-icon-circle">
                   <img
                     src={icon3}
@@ -69,7 +69,7 @@ const Instructors = () => {
                 </div>
               </div>
 
-              <div className="feature-item-simple">
+              <div className="feature-item-simple access-box">
                 <div className="feature-icon-circle">
                   <img
                     src={icon4}
@@ -154,9 +154,10 @@ const Instructors = () => {
 
         .vm-item p {
           font-size: 14px;
-          color: #6b7280;
+          color: ${primaryGreen};
           margin: 0;
           line-height: 1.5;
+          font-weight: 500;
         }
 
         .govt-features-list {
@@ -169,6 +170,30 @@ const Instructors = () => {
           display: flex;
           align-items: flex-start;
           gap: 20px;
+          padding: 20px;
+          border-radius: 16px;
+          transition: all 0.3s ease;
+        }
+
+        .mentorship-box {
+          background: ${primaryGreen};
+          box-shadow: 0 10px 25px rgba(34, 93, 11, 0.2);
+        }
+
+        .access-box {
+          border: 1px solid rgba(34, 93, 11, 0.15);
+          background: rgba(34, 93, 11, 0.02);
+        }
+
+        .mentorship-box .feature-content h6,
+        .mentorship-box .feature-content p,
+        .mentorship-box .feature-icon-circle i {
+          color: #ffffff !important;
+        }
+
+        .mentorship-box .feature-icon-circle {
+          background: rgba(255, 255, 255, 0.15);
+          border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .feature-icon-circle {

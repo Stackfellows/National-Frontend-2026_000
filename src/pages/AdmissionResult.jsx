@@ -701,47 +701,7 @@ const AdmissionResult = () => {
         </center>
 
         {/* Online Admission Content */}
-        <div
-          className={`row pb-5 ${!showTabs || activeTab === "online" ? "d-block" : "d-none"
-            }`}
-        >
-          <h2 className="text-center">
-            Congratulations! You've Successfully Passed the Admission Test
-          </h2>
-          <div
-            className="alert alert-success mt-4"
-            style={{ color: "green", fontFamily: "Poppins" }}
-            role="alert"
-          >
-            <strong>
-              <i className="fas fa-check-circle" style={{ color: "green" }}></i>{" "}
-              Congratulations! You’ve Successfully Passed the Admission Test
-            </strong>{" "}
-            We are thrilled to inform you that you have successfully cleared the
-            NEIP - National Ecommerce & Incubation Program Admission Test. Now you are eligible for a
-            Startup Card. To confirm your seat & proceed with your enrolled
-            course. All the courses under the NEIP scholarship card are
-            100% free, but the application processing fee is necessary to
-            complete your application. Your processing fee will be reimbursed if
-            you achieve above 85% Marks in the final evaluation test under the
-            policy of NEIP - National Ecommerce & Incubation Program. <br />
-            You’re just one step away from receiving your Startup Card!
-            <div className="mt-4">
-              <p className="fw-semibold ">
-                ⚡ Benefits of the Startup Card:
-              </p>
-              <ul className="  mt-2">
-                <li> Access to Advanced IT Courses</li>
-                <li> Laptop Scheme</li>
-                <li> Solar Scheme</li>
-                <li>Access to Taleem Finance</li>
-                <li> Access to Study Abroad Free Consultancy</li>
-                <li> Hands-On Learning with Global Curriculum</li>
-                <li> Career Guidance & Freelancing Support</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        {/* Congratulations message removed - moved to Student Dashboard */}
         <div className="row">
           {/* <div className="col-lg-12">
             <div className="shadow-box d-flex align-items-center justify-content-between gap-2 flex-wrap flex-md-nowrap mb-3  p-3">

@@ -91,7 +91,7 @@ const ApplicationSteps = () => {
         .steps-container {
           display: grid;
           grid-template-columns: repeat(6, 1fr);
-          gap: 20px;
+          gap: 15px;
           position: relative;
           z-index: 2;
           width: 100%;
@@ -100,14 +100,14 @@ const ApplicationSteps = () => {
         .step-card-pro {
           background: #ffffff;
           border-radius: 20px;
-          padding: 30px 20px;
+          padding: 25px 15px;
           text-align: center;
           position: relative;
           transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
           border: 1px solid #f0f0f0;
           overflow: hidden;
-          min-height: 220px;
+          min-height: 200px;
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -137,8 +137,8 @@ const ApplicationSteps = () => {
         }
 
         .icon-wrapper {
-          font-size: 36px;
-          margin-bottom: 20px;
+          font-size: 32px;
+          margin-bottom: 15px;
           display: inline-block;
           background: ${gradientStyle};
           -webkit-background-clip: text;
@@ -151,16 +151,16 @@ const ApplicationSteps = () => {
         }
 
         .step-title {
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: #1a1a1a;
           margin-bottom: 8px;
         }
 
         .step-desc {
-          font-size: 13px;
+          font-size: 12px;
           color: #64748b;
-          line-height: 1.5;
+          line-height: 1.4;
           margin-bottom: 0;
         }
 
@@ -178,49 +178,42 @@ const ApplicationSteps = () => {
           width: 100%;
         }
 
-        @media (max-width: 1300px) {
-          .steps-container {
-            grid-template-columns: repeat(3, 1fr);
-          }
-        }
-
+        /* Mobile Responsive */
         @media (max-width: 991px) {
           .steps-container {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-          }
-          .steps-section {
-            padding: 40px 0;
-          }
-        }
-
-        @media (max-width: 576px) {
-          .steps-container {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+             /* Still 6 columns on tablets/small laptops unless it's really small */
+             grid-template-columns: repeat(6, 1fr);
+             gap: 10px;
           }
           .step-card-pro {
-            min-height: 190px;
-            padding: 20px 10px;
-          }
-          .icon-wrapper {
-            font-size: 28px;
+            padding: 15px 10px;
+            min-height: 180px;
           }
           .step-title {
-            font-size: 14px;
+            font-size: 12px;
           }
           .step-desc {
             font-size: 11px;
           }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 768px) {
           .steps-container {
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr; /* Stack vertically on mobile */
+            gap: 20px;
           }
           .step-card-pro {
             min-height: auto;
-            padding: 25px 20px;
+            padding: 30px 20px;
+          }
+          .icon-wrapper {
+            font-size: 40px;
+          }
+          .step-title {
+            font-size: 18px;
+          }
+          .step-desc {
+            font-size: 14px;
           }
         }
       `}</style>

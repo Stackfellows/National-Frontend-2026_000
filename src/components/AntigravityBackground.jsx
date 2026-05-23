@@ -13,7 +13,7 @@ const AntigravityBackground = ({ particleColor }) => {
         });
     }, []);
 
-const options = useMemo(
+    const options = useMemo(
         () => ({
             fpsLimit: 120,
             interactivity: {

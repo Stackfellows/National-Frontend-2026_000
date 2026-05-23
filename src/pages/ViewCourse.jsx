@@ -215,7 +215,7 @@ const ViewCourse = () => {
       <style jsx>{`
         .view-course-page {
           background: #fafafa;
-          font-family: "Inter", sans-serif;
+          font-family: 'Montserrat', sans-serif;
           overflow-x: hidden;
         }
 
@@ -278,10 +278,11 @@ const ViewCourse = () => {
           position: relative;
           z-index: 10;
           color: #fff;
+          font-family: 'Montserrat', sans-serif;
           font-size: clamp(28px, 5vw, 56px);
-          font-weight: 900;
+          font-weight: 800;
           margin-top: 20px;
-          letter-spacing: -1px;
+          letter-spacing: -0.5px;
           text-transform: uppercase;
           line-height: 1.2;
         }

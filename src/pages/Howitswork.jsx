@@ -92,8 +92,8 @@ const HowItsWork = () => {
   return (
     <div className="how-its-work-page">
       {/* Hero Header Section */}
-      <div className="how-header px-3">
-        <div className="how-header-bg-layer">
+      <div className="how-header px-3" style={{ position: "relative", overflow: "hidden" }}>
+        <div className="how-header-bg-layer" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
           <AntigravityBackground />
         </div>
         <div className="container position-relative py-5" style={{ zIndex: 10 }}>
@@ -102,7 +102,7 @@ const HowItsWork = () => {
             <div className="col-lg-7 text-center text-lg-start" data-aos="fade-right">
               <div className="official-badge-wrapper mb-3">
                 <span className="official-dot-indicator me-2"></span>
-                Official NEIP Admission Process 2026
+                National Startup Card Admission Process 2026
               </div>
               <h1 className="hero-main-title mb-3">
                 How It <span className="fw-light">Works</span>
@@ -112,14 +112,6 @@ const HowItsWork = () => {
                 admission process, from registration to scholarship certification.
               </p>
               <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4">
-                <div className="p-3 bg-white bg-opacity-10 backdrop-blur rounded-3 text-white small border border-white-50">
-                  <i className="fas fa-certificate text-warning me-2"></i>
-                  Official National Skill Credential
-                </div>
-                <div className="p-3 bg-white bg-opacity-10 backdrop-blur rounded-3 text-white small border border-white-50">
-                  <i className="fas fa-shield-alt text-success me-2"></i>
-                  Government Verified Pathway
-                </div>
               </div>
             </div>
             {/* Right side: Startup Card Image Illustration */}
@@ -148,7 +140,7 @@ const HowItsWork = () => {
             <h2 className="fw-bold mb-3 section-main-title">Direct Path to Success</h2>
             <div className="divider-gold mx-auto mb-4"></div>
             <p className="text-secondary fs-5">
-              Follow our official 10-step process to secure your seat and receive your <strong>National Startup Card</strong>.
+              Follow our National Startup Card 10-step process to secure your seat and receive your <strong>National Startup Card</strong>.
             </p>
           </div>
         </div>

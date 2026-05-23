@@ -12,7 +12,6 @@ import SolutionsHighlight from "../components/SolutionsHighlight";
 import Ourpartner from "../components/Ourpartners";
 import StatCounter from "../components/StatsCounter";
 import ScholarshipModal from "../components/ScholarshipModal";
-import Notificationbar from "../components/Notificationbar";
 import StudentImpact from "../components/StudentImpact";
 import StartupShowcase from "../components/StartupShowcase";
 
@@ -21,7 +20,6 @@ const Home = () => {
     <>
       <ScholarshipModal />
       <Hero />
-      <Notificationbar />
       <StartupShowcase />
       <DigitalPunjab />
       <StudentImpact />

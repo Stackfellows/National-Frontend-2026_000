@@ -50,7 +50,7 @@ const Admissiontest = () => {
             };
 
             await submitTestResults(testData);
-            navigate("/admission-result", { replace: true });
+            navigate("/student-dashboard", { replace: true });
         } catch (error) {
             console.error("Error submitting test results:", error);
             setError(error.response?.data?.message || "Failed to submit test results. Please try again.");

@@ -15,40 +15,60 @@ const StudentImpact = () => {
       title: "Enroll & Learn",
       desc: "Access premium digital modules endorsed by the Ministry of Education and top tech experts.",
       icon: "fa-user-plus",
-      gradient:
-        "linear-gradient(135deg, var(--primary-color) 0%, #038d4d 100%)",
+      tag: "MINISTRY APPROVED",
+      badgeBg: "rgba(2, 94, 52, 0.08)",
+      badgeColor: "#025e34",
+      gradient: "linear-gradient(135deg, #025e34 0%, #059669 100%)",
     },
     {
       title: "Master Skills",
       desc: "Hands-on projects to build industry-ready expertise in E-Commerce, AI, and Cloud.",
       icon: "fa-lightbulb",
-      gradient: "linear-gradient(135deg, var(--accent-color) 0%, #b8860b 100%)",
+      tag: "INDUSTRY ALIGNED",
+      badgeBg: "rgba(184, 134, 11, 0.08)",
+      badgeColor: "#b8860b",
+      gradient: "linear-gradient(135deg, #b8860b 0%, #d97706 100%)",
     },
     {
       title: "Get Certified",
-      desc: "Receive official National Certification that opens doors to global opportunities.",
+      desc: "Receive National Startup Card National Certification that opens doors to global opportunities.",
       icon: "fa-certificate",
-      gradient:
-        "linear-gradient(135deg, var(--primary-color) 0%, #038d4d 100%)",
+      tag: "NEIP ACCREDITED",
+      badgeBg: "rgba(2, 94, 52, 0.08)",
+      badgeColor: "#025e34",
+      gradient: "linear-gradient(135deg, #025e34 0%, #059669 100%)",
     },
     {
       title: "Start Earning",
       desc: "Launch your startup or global freelance career with direct NEIP mentorship.",
       icon: "fa-chart-line",
-      gradient: "linear-gradient(135deg, var(--accent-color) 0%, #b8860b 100%)",
+      tag: "CAREER ACCELERATED",
+      badgeBg: "rgba(184, 134, 11, 0.08)",
+      badgeColor: "#b8860b",
+      gradient: "linear-gradient(135deg, #b8860b 0%, #d97706 100%)",
+    },
+    {
+      title: "Startup Card",
+      desc: "Unlock merit-based rewards, premium IT trainings, and exclusive incubation facilitation.",
+      icon: "fa-id-card",
+      tag: "OFFICIAL ACCESS",
+      badgeBg: "rgba(201, 162, 39, 0.1)",
+      badgeColor: "#C9A227",
+      gradient: "linear-gradient(135deg, #C9A227 0%, #b8860b 100%)",
     },
   ];
 
   return (
     <section className="student-impact-section py-5 overflow-hidden">
+      <div className="glow-overlay-left"></div>
       <div
         className="container py-lg-5"
         style={{ position: "relative", zIndex: 2 }}
       >
         <div className="row justify-content-center text-center mb-5">
           <div className="col-lg-8" data-aos="fade-up">
-            <span className="premium-badge mb-3 d-inline-block">
-              Impact Journey
+            <span className="premium-badge mb-3">
+              National Talent Pathway
             </span>
             <h2 className="display-5 fw-bold mb-4 text-dark">
               From <span className="text-green">Potential</span> to{" "}
@@ -56,7 +76,7 @@ const StudentImpact = () => {
             </h2>
             <p
               className="lead text-muted mx-auto"
-              style={{ maxWidth: "700px" }}
+              style={{ maxWidth: "720px" }}
             >
               We provide a structured, world-class pathway designed to transform
               every student into a high-earning digital leader in the global
@@ -65,24 +85,36 @@ const StudentImpact = () => {
           </div>
         </div>
 
-        <div className="row g-4 position-relative align-items-stretch">
+        <div className="row g-3 justify-content-center position-relative align-items-stretch">
           {journeySteps.map((step, index) => (
             <div
-              className="col-lg-3 col-md-6"
+              className="col-lg col-12"
               key={index}
               data-aos="fade-up"
               data-aos-delay={index * 150}
+              style={{ position: "relative", zIndex: 2 }}
             >
-              <div className="premium-impact-card h-100">
-                <div className="step-indicator">0{index + 1}</div>
-                <div
-                  className="icon-box mb-4"
-                  style={{ background: step.gradient }}
-                >
-                  <i className={`fas ${step.icon} text-white`}></i>
+              <div className="premium-impact-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div className="step-indicator">0{index + 1}</div>
+                  <div
+                    className="icon-box"
+                    style={{ background: step.gradient }}
+                  >
+                    <i className={`fas ${step.icon} text-white`}></i>
+                  </div>
+                  <h4 className="fw-bold text-dark">{step.title}</h4>
+                  <p className="text-muted small">{step.desc}</p>
                 </div>
-                <h4 className="fw-bold mb-3 text-dark">{step.title}</h4>
-                <p className="text-muted small mb-0">{step.desc}</p>
+
+                <div className="mt-3">
+                  <span
+                    className="card-accreditation"
+                    style={{ backgroundColor: step.badgeBg, color: step.badgeColor }}
+                  >
+                    <i className="fas fa-circle-check me-1"></i> {step.tag}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
@@ -90,17 +122,15 @@ const StudentImpact = () => {
 
         <div className="mt-5 text-center" data-aos="fade-up">
           <div className="success-banner py-3 px-5 d-inline-flex align-items-center gap-3">
-            <div className="avatar-group d-none d-md-flex">
-              <div className="avatar" style={{ background: "#e2e8f0" }}></div>
-              <div className="avatar" style={{ background: "#cbd5e1" }}></div>
-              <div className="avatar" style={{ background: "#94a3b8" }}></div>
+            <div className="badge-crest">
+              <i className="fas fa-award"></i>
             </div>
-            <span className="fw-bold banner-text">
+            <span className="banner-text">
               Join{" "}
               <span className="graduates-count">
                 50,000<span className="plus-symbol">+</span>
               </span>{" "}
-              graduates working globally!
+              certified graduates working globally!
             </span>
           </div>
         </div>
@@ -108,16 +138,14 @@ const StudentImpact = () => {
 
       <style jsx>{`
         .student-impact-section {
-          background: #061e03; /* Deep dark base */
-          background-image: 
-            radial-gradient(circle at 0% 0%, rgba(34, 93, 11, 0.4) 0%, transparent 50%),
-            radial-gradient(circle at 100% 0%, rgba(45, 122, 18, 0.3) 0%, transparent 50%),
-            radial-gradient(circle at 50% 100%, rgba(201, 162, 39, 0.15) 0%, transparent 50%);
+          background-color: #f8fafc;
           position: relative;
           overflow: hidden;
+          padding: 90px 0;
+          font-family: 'Inter', sans-serif;
         }
 
-        /* Modern Grid Pattern */
+        /* Subtle Grid Pattern */
         .student-impact-section::before {
           content: "";
           position: absolute;
@@ -125,8 +153,11 @@ const StudentImpact = () => {
           left: 0;
           width: 100%;
           height: 100%;
-          background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+          background-image: 
+            radial-gradient(rgba(2, 94, 52, 0.04) 1.5px, transparent 1.5px),
+            radial-gradient(rgba(2, 94, 52, 0.04) 1.5px, transparent 1.5px);
           background-size: 40px 40px;
+          background-position: 0 0, 20px 20px;
           opacity: 0.8;
           pointer-events: none;
           z-index: 0;
@@ -135,139 +166,213 @@ const StudentImpact = () => {
         .student-impact-section::after {
           content: "";
           position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: 
-            linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%),
-            url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 86c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm66 3c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-46-45c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm40 24c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm-40-7ac1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(255,255,255,0.03)' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E");
+          top: -20%;
+          right: -10%;
+          width: 600px;
+          height: 600px;
+          background: radial-gradient(circle, rgba(2, 94, 52, 0.03) 0%, transparent 70%);
           pointer-events: none;
-          z-index: 1;
+          z-index: 0;
         }
 
+        .glow-overlay-left {
+          position: absolute;
+          bottom: -20%;
+          left: -10%;
+          width: 600px;
+          height: 600px;
+          background: radial-gradient(circle, rgba(184, 134, 11, 0.02) 0%, transparent 70%);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+
+
         .premium-badge {
-          background: rgba(255, 255, 255, 0.15);
-          color: #ffffff;
-          padding: 10px 20px;
+          background: rgba(2, 94, 52, 0.05);
+          color: #025e34;
+          padding: 8px 18px;
           border-radius: 100px;
-          font-weight: 800;
+          font-weight: 700;
           font-size: 11px;
-          letter-spacing: 2px;
+          letter-spacing: 1.5px;
           text-transform: uppercase;
-          border: 1.5px solid rgba(255, 255, 255, 0.25);
-          backdrop-filter: blur(10px);
+          border: 1px solid rgba(2, 94, 52, 0.15);
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .premium-badge::before {
+          content: "";
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: #025e34;
+          animation: badge-pulse 2s infinite;
+        }
+
+        @keyframes badge-pulse {
+          0% { transform: scale(0.8); opacity: 0.5; }
+          50% { transform: scale(1.2); opacity: 1; }
+          100% { transform: scale(0.8); opacity: 0.5; }
         }
 
         .text-green {
-          color: #6ee75a;
+          color: #025e34;
         }
+
         .text-gold {
-          color: #ffd700;
+          color: #b8860b;
         }
 
         /* Heading Styling */
         .display-5 {
-          color: #ffffff !important;
+          color: #0f172a !important;
+          font-size: 2.75rem;
+          letter-spacing: -1px;
         }
 
         .lead {
-          color: rgba(255, 255, 255, 0.9) !important;
+          color: #475569 !important;
+          font-size: 1.125rem;
+          line-height: 1.6;
         }
 
         .premium-impact-card {
-          background: rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(20px);
-          padding: 40px 30px;
-          border-radius: 24px;
-          text-align: center;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          border: 1.5px solid rgba(255, 255, 255, 0.2);
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          padding: 20px 16px;
+          border-radius: 12px;
+          text-align: left;
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           position: relative;
-          box-shadow:
-            0 15px 40px rgba(0, 0, 0, 0.15),
-            inset 0 1px 1px rgba(255, 255, 255, 0.1);
+          overflow: hidden;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+          z-index: 2;
         }
 
         .premium-impact-card:hover {
-          transform: translateY(-15px) scale(1.02);
-          box-shadow:
-            0 25px 60px rgba(0, 0, 0, 0.25),
-            inset 0 1px 1px rgba(255, 255, 255, 0.15);
-          border-color: rgba(255, 255, 255, 0.35);
-          background: rgba(255, 255, 255, 0.15);
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
         }
 
         .step-indicator {
           position: absolute;
-          top: 20px;
-          right: 30px;
-          font-size: 28px;
-          font-weight: 900;
-          color: rgba(255, 255, 255, 0.25);
-          transition: all 0.4s ease;
-        }
-
-        .premium-impact-card:hover .step-indicator {
-          color: rgba(255, 215, 0, 0.6);
-          transform: scale(1.3) rotate(10deg);
-        }
-
-        .premium-impact-card h4,
-        .premium-impact-card p {
-          color: #ffffff !important;
-        }
-
-        .premium-impact-card p {
-          color: rgba(255, 255, 255, 0.85) !important;
-        }
-
-        .icon-box {
-          width: 70px;
-          height: 70px;
-          border-radius: 20px;
+          top: 15px;
+          right: 15px;
+          font-size: 11px;
+          font-weight: 700;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: #f1f5f9;
+          color: #64748b;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin: 0 auto;
-          font-size: 28px;
-          box-shadow:
-            0 15px 40px rgba(0, 0, 0, 0.2),
-            inset 0 1px 1px rgba(255, 255, 255, 0.1);
-          transition: transform 0.35s ease;
+          transition: all 0.3s ease;
+        }
+
+        .premium-impact-card:hover .step-indicator {
+          background: rgba(2, 94, 52, 0.1);
+          color: #025e34;
+          transform: scale(1.1);
+        }
+
+        .premium-impact-card h4 {
+          font-size: 1.05rem;
+          color: #0f172a !important;
+          font-weight: 700;
+          margin-bottom: 8px;
+        }
+
+        .premium-impact-card p {
+          font-size: 0.825rem;
+          color: #475569 !important;
+          line-height: 1.45;
+          margin-bottom: 0px !important;
+        }
+
+        .icon-box {
+          width: 42px;
+          height: 42px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 16px;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+          transition: transform 0.3s ease;
+          margin-bottom: 15px;
         }
 
         .premium-impact-card:hover .icon-box {
-          transform: scale(1.1) rotateZ(5deg);
+          transform: scale(1.15) rotate(3deg);
+        }
+
+        .card-accreditation {
+          display: inline-flex;
+          align-items: center;
+          font-size: 8px;
+          font-weight: 800;
+          letter-spacing: 0.3px;
+          padding: 4px 8px;
+          border-radius: 4px;
+          text-transform: uppercase;
         }
 
         .success-banner {
-          background: rgba(255, 255, 255, 0.12);
-          color: #ffffff;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          padding: 20px 40px;
           border-radius: 100px;
-          border: 1.5px solid rgba(255, 255, 255, 0.25);
-          backdrop-filter: blur(15px);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-          transition: all 0.35s ease;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+          transition: all 0.3s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 15px;
         }
 
         .success-banner:hover {
-          background: rgba(255, 255, 255, 0.15);
-          border-color: rgba(255, 255, 255, 0.35);
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+          border-color: rgba(2, 94, 52, 0.2);
+          box-shadow: 0 15px 35px rgba(2, 94, 52, 0.05);
+          transform: translateY(-2px);
+        }
+
+        .badge-crest {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: rgba(184, 134, 11, 0.08);
+          border: 1px solid rgba(184, 134, 11, 0.15);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          color: #b8860b;
+          flex-shrink: 0;
+          animation: float-crest 3s ease-in-out infinite;
+        }
+
+        @keyframes float-crest {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
         }
 
         .banner-text {
-          color: #ffffff !important;
-          font-weight: 700;
-          letter-spacing: 0.3px;
+          color: #334155 !important;
+          font-size: 1.05rem;
+          font-weight: 600;
+          letter-spacing: -0.1px;
         }
 
         .graduates-count {
-          color: #ffffff;
-          font-weight: 900;
-          font-size: 1.1em;
-          background: linear-gradient(135deg, #ffd700, #ffed4e);
+          color: #025e34;
+          font-weight: 800;
+          font-size: 1.25rem;
+          background: linear-gradient(135deg, #025e34, #059669);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -275,91 +380,49 @@ const StudentImpact = () => {
         }
 
         .plus-symbol {
-          color: #ff6b6b;
-          font-weight: 900;
-          font-size: 1.3em;
-          margin-left: 2px;
-          text-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
-          animation: pulse-plus 2s ease-in-out infinite;
+          color: #b8860b;
+          font-weight: 800;
+          font-size: 1.25rem;
+          margin-left: 1px;
         }
 
-        @keyframes pulse-plus {
-          0%,
-          100% {
-            transform: scale(1);
-            opacity: 1;
+        @media (max-width: 991px) {
+          .display-5 {
+            font-size: 2.25rem;
           }
-          50% {
-            transform: scale(1.15);
-            opacity: 0.8;
+
+          .premium-impact-card {
+            padding: 28px 22px;
           }
-        }
-
-        .avatar-group {
-          display: flex;
-        }
-        .avatar {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          border: 2px solid rgba(255, 255, 255, 0.3);
-          margin-left: -10px;
-          background: rgba(255, 255, 255, 0.15) !important;
-          transition: all 0.3s ease;
-        }
-
-        .avatar:first-child {
-          margin-left: 0;
-        }
-
-        .avatar:hover {
-          transform: translateY(-4px);
-          border-color: rgba(255, 255, 255, 0.6);
+          
+          .student-impact-section {
+            padding: 70px 0;
+          }
         }
 
         @media (max-width: 768px) {
-          .display-5 {
-            font-size: 2rem;
-          }
-
-          .premium-impact-card {
-            padding: 28px 18px;
-          }
-
-          .step-indicator {
-            font-size: 22px;
-            right: 20px;
-            top: 15px;
-          }
-
-          .icon-box {
-            width: 60px;
-            height: 60px;
-            font-size: 24px;
-          }
-        }
-
-        @media (max-width: 576px) {
           .premium-badge {
             font-size: 10px;
-            padding: 8px 16px;
+            padding: 6px 14px;
           }
 
           .display-5 {
-            font-size: 1.75rem !important;
+            font-size: 1.85rem !important;
           }
 
           .premium-impact-card {
-            padding: 24px 16px;
+            padding: 24px 20px;
           }
 
           .lead {
-            font-size: 0.95rem;
+            font-size: 0.975rem;
           }
 
           .success-banner {
-            flex-direction: column;
-            gap: 1rem !important;
+            padding: 16px 28px;
+            border-radius: 20px;
+            width: 100%;
+            justify-content: center;
           }
         }
       `}</style>

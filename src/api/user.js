@@ -76,3 +76,11 @@ export const verifyChallanStatus = async () => {
   });
   return data;
 };
+
+export const getAllCourses = async () => {
+  const data = await invoke({
+    url: `/courses`,
+    method: "GET",
+  });
+  return data;
+};

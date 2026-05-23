@@ -29,7 +29,7 @@ const StatCounter = () => {
     },
     {
       end: 25000,
-      label: "E-Governance Cards",
+      label: "National Startup Card Cards",
       subLabel: "Digital Identity Issued",
       suffix: "+",
       icon: "fa-id-card",
@@ -48,7 +48,7 @@ const StatCounter = () => {
 
     return (
       <div
-        className="col-xl-3 col-md-6 col-12 mb-4"
+        className="col-lg-3 col-md-6 col-6 mb-3 px-2 px-md-3"
         ref={ref}
         data-aos="fade-up"
       >
@@ -77,7 +77,7 @@ const StatCounter = () => {
   };
 
   return (
-    <section className="modern-stats-wrapper py-5">
+    <section className="modern-stats-wrapper py-4">
       {/* 3D Animated Background Elements */}
       <div className="stats-3d-container">
         <div className="floating-cube-wrapper cube-1">
@@ -117,8 +117,8 @@ const StatCounter = () => {
         <div className="data-stream stream-3"></div>
       </div>
 
-      <div className="container py-lg-5">
-        <div className="header-box text-center mb-5" data-aos="fade-up">
+      <div className="container py-lg-4">
+        <div className="header-box text-center mb-4" data-aos="fade-up">
           <span className="premium-tag px-3 py-1 mb-3 d-inline-block">
             NEIP Impact Report
           </span>
@@ -149,10 +149,11 @@ const StatCounter = () => {
         .modern-stats-wrapper {
           --primary-color: #225d0b;
           --accent-color: #C9A227;
-          background: #f8fafc;
+          background: #f1f5f9;
           position: relative;
           overflow: hidden;
           perspective: 1000px;
+          border-bottom: 1px solid #e2e8f0;
         }
 
         .stats-3d-container {
@@ -281,8 +282,8 @@ const StatCounter = () => {
         }
 
         .premium-tag {
-          background: rgba(16, 185, 129, 0.11);
-          color: var(--primary-color);
+          background: rgba(16, 185, 129, 0.15);
+          color: var(--primary-color) !important;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 2px;
@@ -291,6 +292,7 @@ const StatCounter = () => {
         }
 
         .premium-heading {
+          color: var(--primary-color) !important;
           font-size: clamp(2.4rem, 4vw, 3.5rem);
           letter-spacing: -0.05em;
           line-height: 1.03;
@@ -334,13 +336,13 @@ const StatCounter = () => {
         .text-green { color: var(--primary-color); }
         
         .premium-stat-card {
-          padding: 36px 24px;
+          padding: 16px 14px;
           background: rgba(255, 255, 255, 0.9);
           backdrop-filter: blur(10px);
-          border-radius: 28px;
+          border-radius: 16px;
           border: 1px solid rgba(16, 185, 129, 0.1);
           transition: all 0.35s ease;
-          min-height: 320px;
+          min-height: 160px;
           height: 100%;
           text-align: center;
           position: relative;
@@ -355,12 +357,12 @@ const StatCounter = () => {
         }
 
         .stat-icon {
-          width: 72px;
-          height: 72px;
+          width: 44px;
+          height: 44px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          margin: 0 auto 16px;
+          margin: 0 auto 10px;
           color: var(--primary-color);
           font-size: 1.1rem;
           background: rgba(16, 185, 129, 0.12);
@@ -375,46 +377,78 @@ const StatCounter = () => {
         }
 
         .counter-number-modern {
-          font-size: clamp(2rem, 4vw, 3rem);
+          font-size: clamp(1.4rem, 2.5vw, 1.8rem);
           font-weight: 900;
           color: #0f172a;
-          margin-bottom: 10px;
+          margin-bottom: 2px;
           letter-spacing: -1px;
         }
 
         .divider-line {
-          width: 42px;
-          height: 4px;
+          width: 32px;
+          height: 3px;
           background: #e2e8f0;
-          margin: 16px auto;
+          margin: 10px auto;
           border-radius: 999px;
           transition: all 0.35s ease;
         }
 
         .premium-stat-card:hover .divider-line {
-          width: 64px;
+          width: 48px;
           background: var(--primary-color);
         }
 
         .primary-stat-label {
-          font-size: 0.9rem;
-          font-weight: 900;
+          font-size: 0.75rem;
+          font-weight: 800;
           color: #0f172a;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
-          margin-top: 0.8rem;
+          letter-spacing: 0.08em;
+          margin-top: 0.4rem;
         }
 
         .secondary-stat-label {
-          font-size: 0.88rem;
+          font-size: 0.75rem;
           color: #64748b;
           font-weight: 500;
-          margin-top: 0.25rem;
+          margin-top: 0.2rem;
         }
 
         @media (max-width: 768px) {
           .floating-cube-wrapper { transform: scale(0.6); }
           .cube-2 { top: 70%; right: 5%; }
+        }
+
+        @media (max-width: 576px) {
+          .premium-stat-card {
+            padding: 12px 8px;
+            min-height: 120px;
+            border-radius: 12px;
+          }
+          .stat-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+          }
+          .counter-number-modern {
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            margin-bottom: 0;
+          }
+          .divider-line {
+            width: 20px;
+            height: 2px;
+            margin: 6px auto;
+          }
+          .primary-stat-label {
+            font-size: 0.6rem;
+            margin-top: 0.2rem;
+            letter-spacing: 0.05em;
+          }
+          .secondary-stat-label {
+            font-size: 0.55rem;
+            margin-top: 0.1rem;
+          }
         }
       `}</style>
     </section>

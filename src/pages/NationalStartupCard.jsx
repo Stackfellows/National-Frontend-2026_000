@@ -33,6 +33,11 @@ const NationalStartupCard = () => {
                 {/* Subtle Pattern Overlay for Govt Look */}
                 <div className="govt-pattern-overlay"></div>
 
+                {/* Antigravity Particles */}
+                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
+                    <AntigravityBackground />
+                </div>
+
                 <div className="container position-relative" style={{ zIndex: 2 }}>
                     <div className="row align-items-center g-5">
                         {/* Left Column: Text Content */}
@@ -56,14 +61,14 @@ const NationalStartupCard = () => {
                             </p>
 
                             <div className="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
-                                <Link to="/apply-startup-card" className="btn btn-govt-primary btn-lg px-5 py-3 rounded-2 shadow-sm d-flex align-items-center justify-content-center">
+                                <Link to="/apply-startup-card" className="btn btn-govt-primary px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold">
                                     Apply Now
                                     <i className="fas fa-id-card ms-2 small"></i>
                                 </Link>
                                 <a
                                     href="#benefits-section"
                                     onClick={scrollToBenefits}
-                                    className="btn btn-white-secondary btn-lg px-5 py-3 rounded-2 shadow-sm"
+                                    className="btn btn-white-secondary px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold"
                                 >
                                     Benefits
                                 </a>
@@ -81,12 +86,9 @@ const NationalStartupCard = () => {
                                     />
                                     <div className="glass-overlay"></div>
                                 </div>
-                                {/* Official Seal / Trust Indicator */}
-                                <div className="trust-seal mt-4">
-                                    <p className="text-white opacity-75 small mb-0 mt-3">
-                                        <i className="fas fa-shield-alt me-2 text-accent-gold"></i>
-                                        An Initiative of the Government of Pakistan
-                                    </p>
+                                <div className="mt-4 text-white-50 small">
+                                    <i className="fas fa-check-circle text-accent-gold me-2"></i>
+                                    National Startup Card
                                 </div>
                             </div>
                         </div>
@@ -310,8 +312,8 @@ const NationalStartupCard = () => {
 
             .startup-banner-official {
                 background: #225d0b;
-                min-height: 85vh;
-                padding: 80px 0;
+                min-height: 60vh;
+                padding: 60px 0;
             }
 
             /* Subtle Geometric Pattern for Government sites */
@@ -363,34 +365,36 @@ const NationalStartupCard = () => {
 
             /* Button Styling - Clean & Modern */
             .btn-govt-primary {
-                background-color: #1a5d1a;
-                color: #fff;
+                background: linear-gradient(135deg, #C9A227 0%, #D4AF37 100%);
+                color: #000;
                 border: none;
                 letter-spacing: 0.5px;
-                font-weight: 600;
-                transition: all 0.3s ease;
+                font-size: 1rem;
+                font-weight: 700 !important;
+                transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             }
 
             .btn-govt-primary:hover {
-                background-color: #144a14;
-                transform: translateY(-2px);
-                box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-                color: white;
+                background: linear-gradient(135deg, #D4AF37 0%, #E6C252 100%);
+                transform: translateY(-3px);
+                box-shadow: 0 8px 15px rgba(201, 162, 39, 0.4);
+                color: #000;
             }
 
             .btn-white-secondary {
-                background-color: #f8f9fa;
-                color: #1a5d1a;
+                background: #ffffff;
+                color: #225d0b !important;
                 border: none;
-                font-weight: 600;
-                transition: all 0.3s ease;
+                font-size: 1rem;
+                font-weight: 700 !important;
+                transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             }
 
             .btn-white-secondary:hover {
-                background-color: #e9ecef;
-                transform: translateY(-2px);
-                color: #144a14;
-                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                background: #f8f9fa;
+                transform: translateY(-3px);
+                color: #144a14 !important;
+                box-shadow: 0 8px 15px rgba(255, 255, 255, 0.3);
             }
 
             .official-card-glass {

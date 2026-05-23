@@ -51,46 +51,50 @@ const Login = () => {
   };
 
   return (
-    <div className="login-page">
-      {/* Background Animation Layer */}
-      <div className="login-background-layer">
+    <div className="modern-login-wrapper">
+      {/* Background Layer */}
+      <div className="modern-login-bg">
         <AntigravityBackground />
       </div>
 
-      {/* Main Content */}
-      <div className="login-content-container">
-        <div className="login-card">
-          {/* Logo Section */}
-          <div className="text-center mb-4">
-            <img src={Logo} alt="Logo" className="login-logo" />
-            <h2 className="login-title">Candidate Login</h2>
-            <p className="login-subtitle">
-              National Ecommerce & Incubation Program
-            </p>
+      {/* Centered Content */}
+      <div className="modern-login-container">
+        <div className="modern-login-card">
+
+          {/* Header & Logo */}
+          <div className="modern-login-header">
+            <div className="modern-logo-container">
+              <img src={Logo} alt="Government Logo" className="modern-logo" />
+            </div>
+            <h1 className="modern-title">Candidate Login</h1>
+            <p className="modern-subtitle">National Ecommerce & Incubation Program</p>
+            <div className="modern-divider"></div>
           </div>
 
-          <form onSubmit={handleSubmit}>
-            {/* Email Input */}
-            <div className="mb-3">
-              <label className="login-form-label">Email Address</label>
-              <input
-                className="login-input"
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="Enter your email"
-                required
-              />
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="modern-form">
+            <div className="modern-input-group">
+              <label className="modern-label">Email Address</label>
+              <div className="modern-input-wrapper">
+                <i className="fas fa-envelope modern-input-icon"></i>
+                <input
+                  className="modern-input"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
             </div>
 
-            {/* Password Input */}
-            <div className="mb-3">
-              <label className="login-form-label">Password</label>
-              <div className="position-relative">
+            <div className="modern-input-group">
+              <label className="modern-label">Password</label>
+              <div className="modern-input-wrapper">
+                <i className="fas fa-lock modern-input-icon"></i>
                 <input
-                  className="login-input"
-                  style={{ paddingRight: "40px" }} // Ensure space for eye icon
+                  className="modern-input"
                   type={showPassword ? "text" : "password"}
                   name="password"
                   value={formData.password}
@@ -100,33 +104,31 @@ const Login = () => {
                 />
                 <button
                   type="button"
-                  className="password-toggle-btn"
+                  className="modern-password-toggle"
                   onClick={togglePasswordVisibility}
+                  tabIndex="-1"
                 >
-                  <i
-                    className={`fas ${showPassword ? "fa-eye" : "fa-eye-slash"}`}
-                  ></i>
+                  <i className={`fas ${showPassword ? "fa-eye" : "fa-eye-slash"}`}></i>
                 </button>
               </div>
             </div>
 
             {error && (
-              <div className="login-error-alert">
-                <i className="fas fa-exclamation-triangle"></i>
-                {error}
+              <div className="modern-error-alert">
+                <i className="fas fa-exclamation-circle"></i>
+                <span>{error}</span>
               </div>
             )}
 
-            <div className="text-end mb-4">
-              <Link to="/forgot-password" className="forgot-password-link">
+            <div className="modern-form-actions">
+              <Link to="/forgot-password" className="modern-forgot-link">
                 Forgot Password?
               </Link>
             </div>
 
-            {/* Login Button */}
             <button
               type="submit"
-              className="login-submit-btn"
+              className="modern-submit-btn"
               disabled={loading}
             >
               {loading ? (
@@ -135,20 +137,24 @@ const Login = () => {
                   AUTHENTICATING...
                 </>
               ) : (
-                "Submit"
+                <>
+                  Secure Login <i className="fas fa-arrow-right ms-2"></i>
+                </>
               )}
             </button>
 
-            {/* Registration Link */}
-            <div className="text-center mt-4 pt-2">
-              <p className="small text-white-50 mb-0">
-                Don't have an account yet?
-              </p>
-              <Link to="/register" className="register-link">
+            <div className="modern-register-section">
+              <span className="modern-register-text">Don't have an account yet?</span>
+              <Link to="/register" className="modern-register-link">
                 Create New Registration
               </Link>
             </div>
           </form>
+
+        </div>
+
+        <div className="modern-footer-text">
+          &copy; {new Date().getFullYear()} National Ecommerce & Incubation Program. All rights reserved.
         </div>
       </div>
     </div>

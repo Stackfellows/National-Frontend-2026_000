@@ -60,10 +60,6 @@ const AboutUs = () => {
                   alt="NEIP About"
                   className="img-fluid hero-main-img"
                 />
-                <div className="portal-tag">
-                  <span className="tag-head">NEIP 2026</span>
-                  <small>Official Portal</small>
-                </div>
               </div>
             </div>
           </div>
@@ -118,9 +114,9 @@ const AboutUs = () => {
         .about-hero-wrapper {
           position: relative;
           background: linear-gradient(135deg, #0a4d0a 0%, #1a5d1a 100%);
-          padding: 100px 0;
+          padding: 60px 0;
           overflow: hidden;
-          min-height: 80vh;
+          min-height: 60vh;
           display: flex;
           align-items: center;
         }

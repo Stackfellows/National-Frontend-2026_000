@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { submitContactForm } from "../api/user";
+import AntigravityBackground from "../components/AntigravityBackground";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -42,25 +43,15 @@ const ContactUs = () => {
 
   return (
     <div className="contact-page-wrapper">
-      {/* Google Map Section */}
-      <section className="map-section">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.32560322234!2d74.26937667531778!3d31.51523414739504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391903028d84427f%3A0x6a05e0c657a8a299!2sSabzazar%20E-Library!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
-          className="w-100"
-          height="450"
-          style={{ border: 0 }}
-          allowFullScreen=""
-          loading="lazy"
-          title="NEIP Location"
-        />
-      </section>
-
       {/* Main Section with Solid Background */}
       <section
         className="contact-main py-5"
-        style={{ backgroundColor: themeAccent }}
+        style={{ backgroundColor: themeAccent, position: "relative", overflow: "hidden" }}
       >
-        <div className="container py-4">
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
+            <AntigravityBackground />
+        </div>
+        <div className="container py-4" style={{ zIndex: 2, position: "relative" }}>
           <div className="row g-5 align-items-center">
             {/* Left Side: Content */}
             <div className="col-lg-6">
@@ -218,6 +209,19 @@ const ContactUs = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Google Map Section */}
+      <section className="map-section">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.32560322234!2d74.26937667531778!3d31.51523414739504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391903028d84427f%3A0x6a05e0c657a8a299!2sSabzazar%20E-Library!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+          className="w-100"
+          height="450"
+          style={{ border: 0 }}
+          allowFullScreen=""
+          loading="lazy"
+          title="NEIP Location"
+        />
       </section>
 
       <style jsx>{`

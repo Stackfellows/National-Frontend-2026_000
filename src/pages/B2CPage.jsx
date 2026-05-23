@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -50,9 +51,12 @@ const B2CPage = () => {
                                 Global Solutions - <br />
                                 <span style={{ color: primaryGreen }}>B2C</span>
                             </h1>
-                            <p className="official-lead-text pe-lg-5 mb-0" style={{ color: "#000000" }}>
+                            <p className="official-lead-text pe-lg-5 mb-4" style={{ color: "#000000" }}>
                                 The NEIP Global Solutions platform is designed to connect Pakistani talent, startups, and businesses with national and international markets. Through structured digital, trade, and e-commerce solutions, NEIP enables organizations and entrepreneurs to scale their operations globally.
                             </p>
+                            <Link to="/apply-global-solution/b2c" className="btn px-4 py-2 fw-bold shadow-sm" style={{ background: primaryGreen, color: "white", borderRadius: "8px", textDecoration: "none" }}>
+                                <i className="fas fa-paper-plane me-2"></i> Apply Now
+                            </Link>
                         </div>
                         <div className="col-lg-5 mt-5 mt-lg-0" data-aos="zoom-in">
                             <div className="hero-frame-clean">
@@ -62,10 +66,6 @@ const B2CPage = () => {
                                     className="img-fluid hero-main-img"
                                     style={{ maxHeight: "300px", objectFit: "contain" }}
                                 />
-                                <div className="portal-tag" style={{ background: primaryGreen }}>
-                                    <span className="tag-head">B2C PORTAL</span>
-                                    <small>Individual Empowerment</small>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -76,8 +76,18 @@ const B2CPage = () => {
             <section className="py-5 bg-white position-relative">
                 <div className="container py-lg-5">
                     <div className="row align-items-center mb-5">
-                        <div className="col-lg-6 mb-4 mb-lg-0 order-lg-2" data-aos="fade-left">
-                            <div className="ps-lg-5 text-lg-end text-start">
+                        <div className="col-lg-6 order-lg-1 mb-4 mb-lg-0" data-aos="fade-right">
+                            <div className="image-stack text-center">
+                                <img
+                                    src="/images/B2C.jpeg"
+                                    alt="B2C Growth"
+                                    className="img-fluid rounded-4 shadow-lg p-2 bg-white"
+                                    style={{ border: `1px solid ${primaryGreen}20` }}
+                                />
+                            </div>
+                        </div>
+                        <div className="col-lg-6 order-lg-2" data-aos="fade-left">
+                            <div className="ps-lg-5">
                                 <div className="section-label-green mb-3" style={{ color: primaryGreen }}>BUSINESS-TO-CONSUMER</div>
                                 <h2 className="official-sub-title mb-4" style={{ color: "#000000" }}>
                                     Helping Individuals & Brands <span style={{ color: primaryGreen }}>Reach Global Customers</span>
@@ -88,16 +98,6 @@ const B2CPage = () => {
                                 <p className="text-content-para mb-4" style={{ color: "#000000" }}>
                                     We provide end-to-end support from idea to execution, ensuring sustainable online growth.
                                 </p>
-                            </div>
-                        </div>
-                        <div className="col-lg-6 order-lg-1" data-aos="fade-right">
-                            <div className="image-stack text-center">
-                                <img
-                                    src="/images/B2C.jpeg"
-                                    alt="B2C Growth"
-                                    className="img-fluid rounded-4 shadow-lg p-2 bg-white"
-                                    style={{ border: `1px solid ${primaryGreen}20` }}
-                                />
                             </div>
                         </div>
                     </div>
@@ -171,7 +171,8 @@ const B2CPage = () => {
                     <div className="row mt-5 pt-4">
                         <div className="col-12" data-aos="zoom-in">
                             <div className="p-5 rounded-4 text-center text-white" style={{ background: primaryGreen }}>
-                                <h3 className="fw-bold mb-3">Start Your Global Journey Today</h3>
+                                <div className="mb-2 text-white-50 small fw-bold text-uppercase letter-spacing-1">Ready to Scale Your Startup?</div>
+                                <h3 className="fw-bold mb-3 text-white" style={{ color: "#ffffff !important" }}>Start Your Global Journey Today</h3>
                                 <div className="d-flex justify-content-center gap-4 flex-wrap mt-4">
                                     <div className="d-flex align-items-center"><i className="fas fa-envelope me-2"></i> b2c@neip.pk</div>
                                     <div className="d-flex align-items-center"><i className="fas fa-globe me-2"></i> www.neip.pk</div>
@@ -191,9 +192,9 @@ const B2CPage = () => {
         }
         .about-hero-wrapper {
           position: relative;
-          padding: 80px 0;
+          padding: 40px 0;
           overflow: hidden;
-          min-height: 70vh;
+          min-height: auto;
           display: flex;
           align-items: center;
         }
@@ -239,15 +240,17 @@ const B2CPage = () => {
           100% { opacity: 1; }
         }
         .official-display-title {
-          font-size: clamp(32px, 5vw, 56px);
-          font-weight: 700;
+          font-size: clamp(28px, 4vw, 46px);
+          font-weight: 600;
           color: #1e293b;
-          line-height: 1.1;
+          line-height: 1.2;
+          letter-spacing: -0.5px;
         }
         .official-lead-text {
-          font-size: 18px;
+          font-size: clamp(15px, 2vw, 17px);
           color: #475569;
-          line-height: 1.8;
+          line-height: 1.7;
+          font-weight: 400;
         }
         .hero-frame-clean {
           position: relative;

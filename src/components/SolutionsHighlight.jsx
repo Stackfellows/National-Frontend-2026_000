@@ -11,12 +11,12 @@ const SolutionsHighlight = () => {
     const solutions = [
         {
             title: "National Startup Card",
-            subtitle: "Innovation & Governance",
+            subtitle: "Innovation & National Startup Card",
             icon: "fa-id-card-clip",
             details: [
                 { label: "Overview", text: "The definitive identity for Pakistani startups recognized by national authorities." },
-                { label: "Benefits", text: "Official certification, tax exemptions, and access to government startup funds." },
-                { label: "Instructions", text: "Register via portal, submit business docs, and undergo official verification." }
+                { label: "Benefits", text: "National Startup Card certification, tax exemptions, and access to National Startup Card startup funds." },
+                { label: "Instructions", text: "Register via portal, submit business docs, and undergo National Startup Card verification." }
             ],
             link: "/startup-card",
             btnText: "Apply Now",
@@ -189,6 +189,9 @@ const SolutionsHighlight = () => {
 
                 .card-content {
                     padding: 40px 30px;
+                    display: flex;
+                    flex-direction: column;
+                    height: calc(100% - 4px);
                 }
 
                 .icon-box {
@@ -271,6 +274,7 @@ const SolutionsHighlight = () => {
                     display: flex;
                     flex-direction: column;
                     gap: 5px;
+                    margin-top: auto;
                 }
 
                 @media (max-width: 991px) {

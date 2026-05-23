@@ -65,7 +65,8 @@ const LoginAlertModal = ({ isOpen, onClose }) => {
                 style={{
                   margin: "0",
                   fontSize: "1.2rem",
-                  fontWeight: "600",
+                  fontWeight: "700",
+                  color: "#ffffff"
                 }}
               >
                 Important Alert for Enrolled Students!
@@ -73,8 +74,9 @@ const LoginAlertModal = ({ isOpen, onClose }) => {
               <p
                 style={{
                   margin: "3px 0 0 0",
-                  opacity: "0.9",
                   fontSize: "0.8rem",
+                  fontWeight: "500",
+                  color: "#ffffff"
                 }}
               >
                 NEIP Program

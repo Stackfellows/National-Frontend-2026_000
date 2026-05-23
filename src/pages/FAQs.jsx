@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import Accordion from "react-bootstrap/Accordion";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import AntigravityBackground from "../components/AntigravityBackground";
 
 const FAQs = () => {
   // Brand Color
@@ -168,18 +169,21 @@ const FAQs = () => {
       <div className="custom-hero-section">
         <div className="shape-blob"></div>
         <div className="shape-blob-2"></div>
-        <div className="container position-relative py-5">
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
+          <AntigravityBackground />
+        </div>
+        <div className="container position-relative py-5" style={{ zIndex: 2 }}>
           <div className="row align-items-center min-vh-60">
-            <div className="col-lg-7 text-white" data-aos="fade-right">
+            <div className="col-lg-7 text-white text-center text-lg-start mb-5 mb-lg-0" data-aos="fade-right">
               <div className="official-badge-wrapper mb-3">
                 <span className="official-dot-indicator me-2"></span>
                 NEIP OFFICIAL SUPPORT PORTAL
               </div>
-              <h1 className="hero-main-title mb-4">
+              <h1 className="hero-main-title mb-3">
                 Got <span className="text-white fw-light">Questions?</span> <br />
-                We Have <span className="text-white fw-bold">Answers.</span>
+                We Have <span className="text-white">Answers.</span>
               </h1>
-              <p className="hero-sub-text-white mb-5 pe-lg-5">
+              <p className="hero-sub-text-white mb-4 pe-lg-5">
                 Empowering the next generation of digital entrepreneurs in Pakistan.
                 Everything you need to know about our high-impact training programs,
                 LMS access, and international certification.
@@ -205,7 +209,7 @@ const FAQs = () => {
                     className="img-fluid hero-image"
                   />
                 </div>
-                <div className="floating-badge">Verified Portal</div>
+
               </div>
             </div>
           </div>
@@ -260,7 +264,10 @@ const FAQs = () => {
           background-color: #225d0b;
           position: relative;
           overflow: hidden;
-          padding: 100px 0;
+          padding: 30px 0;
+          min-height: auto;
+          display: flex;
+          align-items: center;
           border-bottom: 5px solid ${themePrimary};
         }
 
@@ -318,11 +325,11 @@ const FAQs = () => {
         }
 
         .hero-main-title {
-          font-size: clamp(2.5rem, 5vw, 3.8rem);
-          font-weight: 800;
-          line-height: 1.1;
+          font-size: clamp(2.2rem, 4vw, 3.2rem);
+          font-weight: 600;
+          line-height: 1.2;
           color: #ffffff !important;
-          letter-spacing: -2px;
+          letter-spacing: -1px;
         }
 
         .hero-sub-text-white {
@@ -345,18 +352,18 @@ const FAQs = () => {
 
         .h-stat-value {
           display: block;
-          font-size: 1.8rem;
-          font-weight: 800;
+          font-size: 1.5rem;
+          font-weight: 600;
           color: #ffffff !important;
-          letter-spacing: -1px;
+          letter-spacing: 0;
         }
 
         .h-stat-label {
           color: #ffffff !important;
-          font-size: 11px;
-          font-weight: 700;
+          font-size: 12px;
+          font-weight: 500;
           letter-spacing: 1px;
-          opacity: 0.7;
+          opacity: 0.8;
           text-transform: uppercase;
         }
 
@@ -427,6 +434,29 @@ const FAQs = () => {
           font-size: 12px;
           font-weight: 600;
           letter-spacing: 1px;
+        }
+
+        @media (max-width: 991px) {
+          .hero-stats-grid {
+            justify-content: center;
+          }
+          .custom-hero-section {
+            padding: 50px 0;
+            min-height: auto;
+          }
+        }
+        @media (max-width: 768px) {
+          .custom-hero-section {
+            padding: 40px 0;
+          }
+          .image-card-container {
+            margin-top: 20px;
+          }
+          .floating-badge {
+            top: auto;
+            bottom: -15px;
+            right: 20px;
+          }
         }
       `}</style>
     </>

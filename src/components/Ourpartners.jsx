@@ -4,13 +4,13 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const OurPartners = () => {
-  const primaryGreen = "#225d0b"; // Official Primary Green
+  const primaryGreen = "#225d0b"; // National Startup Card Primary Green
 
   const settings = {
     dots: false,
     infinite: true,
     slidesToScroll: 1,
-    autoplay: true,
+    autoplay: false,
     speed: 6000,
     autoplaySpeed: 0,
     cssEase: "linear",
@@ -35,7 +35,7 @@ const OurPartners = () => {
     },
     { name: "Electric Bike", logo: "/images/Icon-1.png" },
     {
-      name: "Govt of Punjab",
+      name: "National Startup Card of Punjab",
       logo: "https://seeklogo.com/images/G/government-of-punjab-logo-DD4D1CC9C4-seeklogo.com.png",
     },
     {
@@ -73,7 +73,7 @@ const OurPartners = () => {
   ];
 
   return (
-    <div className="govt-partners-section">
+    <div className="national-startup-card-partners-section">
       <div className="container">
         {/* Professional Header - Matching your theme */}
         <div className="section-header-clean text-center mb-5">
@@ -103,16 +103,17 @@ const OurPartners = () => {
       </div>
 
       <style jsx>{`
-        .govt-partners-section {
+        .national-startup-card-partners-section {
           background: linear-gradient(135deg, #f4fbf7 0%, #ffffff 50%, #eaf5ee 100%);
-          padding: 80px 0 100px;
+          padding: 120px 0 100px; /* Increased top padding for better spacing */
+          margin-top: 40px; /* Added margin for extra separation */
           font-family: "Segoe UI", Roboto, Arial, sans-serif;
           overflow: hidden;
           position: relative;
           z-index: 1;
         }
 
-        .govt-partners-section::before {
+        .national-startup-card-partners-section::before {
           content: "";
           position: absolute;
           top: 0;

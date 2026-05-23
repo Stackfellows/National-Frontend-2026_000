@@ -62,7 +62,7 @@ const CoursesCategory = () => {
         .courses-category-section {
           padding: 80px 0;
           background: #ffffff;
-          font-family: "Segoe UI", Arial, sans-serif;
+          font-family: 'Montserrat', sans-serif;
         }
 
         .header-wrapper {
@@ -115,9 +115,10 @@ const CoursesCategory = () => {
         .course-name-text {
           color: #000000;
           font-size: 15px;
-          font-weight: 400; /* Professional weight */
+          font-weight: 600; /* Slightly bolder for premium look */
           line-height: 1.3;
           transition: 0.3s;
+          font-family: 'Montserrat', sans-serif;
         }
 
         /* Hover Effects - Minimal */

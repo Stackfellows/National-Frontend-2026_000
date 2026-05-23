@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import AntigravityBackground from "../components/AntigravityBackground";
 import { Link } from "react-router-dom";
 import StatCounter from "../components/StatsCounter";
 
@@ -32,6 +33,10 @@ const StudentStartupCard = () => {
                     <div className="blob blob-1"></div>
                     <div className="blob blob-2"></div>
                 </div>
+                {/* Antigravity Particles */}
+                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 1, opacity: 0.4 }}>
+                    <AntigravityBackground />
+                </div>
                 <div className="container position-relative" style={{ zIndex: 2 }}>
                     <div className="row align-items-center g-5">
                         <div className="col-lg-7 text-center text-lg-start" data-aos="fade-up">
@@ -49,12 +54,12 @@ const StudentStartupCard = () => {
                                 Empowering the next generation of Pakistan's digital leaders.
                                 Unlock exclusive access to premium IT trainings, laptop facilitation, and financial support.
                             </p>
-                            <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4">
-                                <Link to="/apply-startup-card/student" className="btn btn-primary-gradient btn-lg px-5 py-3 rounded-2 fw-bold shadow-sm d-flex align-items-center">
+                            <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                                <Link to="/apply-startup-card/student" className="btn btn-primary-gradient px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold">
                                     Apply Now
                                     <i className="fas fa-user-graduate ms-2 small"></i>
                                 </Link>
-                                <a href="#benefits" onClick={scrollToBenefits} className="btn btn-white-secondary btn-lg px-5 py-3 rounded-2 shadow-sm">
+                                <a href="#benefits" onClick={scrollToBenefits} className="btn btn-white-secondary px-4 py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center fw-bold">
                                     Benefits
                                 </a>
                             </div>
@@ -65,9 +70,9 @@ const StudentStartupCard = () => {
                                     <img src="/images/Startup Card.png" alt="Student Startup Card" className="img-fluid rounded-4 shadow-2xl" />
                                     <div className="sparkles-layer"></div>
                                 </div>
-                                <div className="mt-4 p-3 bg-white bg-opacity-10 backdrop-blur rounded-3 text-white small">
-                                    <i className="fas fa-certificate text-highlight me-2"></i>
-                                    Official National Skill Credential
+                                <div className="mt-4 text-white-50 small">
+                                    <i className="fas fa-check-circle text-highlight me-2"></i>
+                                    National Startup Card for Students
                                 </div>
                             </div>
                         </div>
@@ -202,8 +207,8 @@ const StudentStartupCard = () => {
             <style jsx>{`
                 .student-hero {
                     background: ${primaryGreen};
-
-                    min-height: 85vh;
+                    min-height: 60vh;
+                    padding: 60px 0;
                     position: relative;
                 }
                 .blobs-container {
@@ -248,33 +253,35 @@ const StudentStartupCard = () => {
                 }
                 .text-highlight { color: ${accentOrange}; }
                 .btn-primary-gradient {
-                    background-color: #1a5d1a;
-                    color: white;
+                    background: linear-gradient(135deg, #C9A227 0%, #D4AF37 100%);
+                    color: #000;
                     border: none;
-                    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
                     letter-spacing: 0.5px;
+                    font-size: 1rem;
+                    font-weight: 700 !important;
+                    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
                     text-transform: uppercase;
-                    font-weight: 600;
                 }
                 .btn-primary-gradient:hover {
-                    background-color: #144a14;
-                    box-shadow: 0 12px 24px rgba(34, 93, 11, 0.25);
+                    background: linear-gradient(135deg, #D4AF37 0%, #E6C252 100%);
                     transform: translateY(-3px);
-                    color: white;
+                    box-shadow: 0 8px 15px rgba(201, 162, 39, 0.4);
+                    color: #000;
                 }
                 .btn-white-secondary {
-                    background-color: #f8f9fa;
-                    color: #1a5d1a;
+                    background: #ffffff;
+                    color: #225d0b !important;
                     border: none;
-                    font-weight: 600;
-                    transition: all 0.3s ease;
+                    font-size: 1rem;
+                    font-weight: 700 !important;
+                    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
                     text-transform: uppercase;
                 }
                 .btn-white-secondary:hover {
-                    background-color: #e9ecef;
+                    background: #f8f9fa;
                     transform: translateY(-3px);
-                    color: #144a14;
-                    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                    color: #144a14 !important;
+                    box-shadow: 0 8px 15px rgba(255, 255, 255, 0.3);
                 }
                 .card-floating-animation {
                     animation: card-float 6s infinite ease-in-out;
