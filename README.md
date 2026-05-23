@@ -1,4 +1,4 @@
-# Hunarmand Punjab - Main Frontend
+# National E-Commerce & Incubation Program (NEIP)  - Main Frontend
 
 Welcome to the **Hunarmand Punjab** project repository. 
 
