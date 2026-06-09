@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { Accordion } from "react-bootstrap";
 import GIF from "../assets/approved.gif";
 import { generatePdf } from "../api/user";
@@ -35,8 +35,8 @@ const AdmissionResult = () => {
   const [error, setError] = useState("");
   const [totalPrice, setTotalPrice] = useState(0);
   const [challanCreatedAt, setChallanCreatedAt] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState("psid");
-  const [psid, setPsid] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("challanId");
+  const [challanId, setChallanId] = useState("");
   // Add loading state for challan generation
   const [isGeneratingChallan, setIsGeneratingChallan] = useState(false);
   const [hasChallan, setHasChallan] = useState(false);
@@ -47,18 +47,18 @@ const AdmissionResult = () => {
   // Separate challans for online admission and 2nd enrolment
   const [onlineChallan, setOnlineChallan] = useState(null);
   const [onlineChallanStatus, setOnlineChallanStatus] = useState(null);
-  const [onlinePsid, setOnlinePsid] = useState("");
+  const [onlineChallanId, setOnlineChallanId] = useState("");
   const [hasOnlineChallan, setHasOnlineChallan] = useState(false);
 
   const [secondEnrolmentChallan, setSecondEnrolmentChallan] = useState(null);
   const [secondEnrolmentChallanStatus, setSecondEnrolmentChallanStatus] =
     useState(null);
-  const [secondEnrolmentPsid, setSecondEnrolmentPsid] = useState("");
+  const [secondEnrolmentChallanId, setSecondEnrolmentChallanId] = useState("");
   const [hasSecondEnrolmentChallan, setHasSecondEnrolmentChallan] =
     useState(false);
 
-  // Track if PSID was just generated (for showing in UI)
-  const [psidJustGenerated, setPsidJustGenerated] = useState(false);
+  // Track if Challan ID was just generated (for showing in UI)
+  const [challanIdJustGenerated, setchallanIdJustGenerated] = useState(false);
 
   const [formNumber, setFormNumber] = useState(() => getOrCreateFormNumber());
 
@@ -122,10 +122,10 @@ const AdmissionResult = () => {
   console.log("isChallanPaid", isChallanPaid);
 
   useEffect(() => {
-    if (psidJustGenerated) {
+    if (challanIdJustGenerated) {
       fetchUserProfile();
     }
-  }, [psidJustGenerated]);
+  }, [challanIdJustGenerated]);
 
   useEffect(() => {
     const fetchUserProfile = async () => {
@@ -225,19 +225,19 @@ const AdmissionResult = () => {
       );
       const fileName = data.data.fileName;
 
-      if (paymentMethod === "psid") {
-        // Remove "challan-" from the filename and use it in setPsid
-        let psidValue = fileName.replace(/^challan-/, "").replace(/\.pdf$/, "");
-        const psidString = `267200309${psidValue}`;
+      if (paymentMethod === "challanId") {
+        // Remove "challan-" from the filename and use it in setChallanId
+        let challanIdValue = fileName.replace(/^challan-/, "").replace(/\.pdf$/, "");
+        const challanIdString = `${challanIdValue}`;
 
-        // Update the correct PSID state based on which tab we're in
+        // Update the correct Challan ID state based on which tab we're in
         if (isSecondEnrolment) {
-          setSecondEnrolmentPsid(psidString);
+          setSecondEnrolmentChallanId(challanIdString);
         } else {
-          setOnlinePsid(psidString);
-          setPsid(psidString); // Legacy support
+          setOnlineChallanId(challanIdString);
+          setChallanId(challanIdString); // Legacy support
         }
-        setPsidJustGenerated(true);
+        setchallanIdJustGenerated(true);
         localStorage.removeItem("selectedCourses");
         setPaymentMethod("challan");
         setIsGeneratingChallan(false);
@@ -251,7 +251,7 @@ const AdmissionResult = () => {
       }
 
       // const fileUrl = `https://backend.neip.pk/uploads/${fileName}`;
-      const baseUrl = process.env.REACT_APP_API_URL || "https://national-web-backend.onrender.com";
+      const baseUrl = process.env.REACT_APP_API_URL || "https://backend.neip.org.pk";
       const fileUrl = `${baseUrl}/uploads/${fileName}`;
       const a = document.createElement("a");
       a.href = fileUrl;
@@ -288,7 +288,7 @@ const AdmissionResult = () => {
       setOnlineChallan(onlineChallanObj);
       setHasOnlineChallan(true);
       if (onlineChallanObj.challanId) {
-        setOnlinePsid(`267200309${onlineChallanObj.challanId}`);
+        setOnlineChallanId(`${onlineChallanObj.challanId}`);
       }
       if (typeof onlineChallanObj.paid !== "undefined") {
         setOnlineChallanStatus(onlineChallanObj.paid ? "Paid" : "Pending");
@@ -298,7 +298,7 @@ const AdmissionResult = () => {
     } else {
       setOnlineChallan(null);
       setHasOnlineChallan(false);
-      setOnlinePsid("");
+      setOnlineChallanId("");
       setOnlineChallanStatus(null);
     }
 
@@ -307,8 +307,8 @@ const AdmissionResult = () => {
       setSecondEnrolmentChallan(secondEnrolmentChallanObj);
       setHasSecondEnrolmentChallan(true);
       if (secondEnrolmentChallanObj.challanId) {
-        setSecondEnrolmentPsid(
-          `267200309${secondEnrolmentChallanObj.challanId}`
+        setSecondEnrolmentChallanId(
+          `${secondEnrolmentChallanObj.challanId}`
         );
       }
       if (typeof secondEnrolmentChallanObj.paid !== "undefined") {
@@ -321,7 +321,7 @@ const AdmissionResult = () => {
     } else {
       setSecondEnrolmentChallan(null);
       setHasSecondEnrolmentChallan(false);
-      setSecondEnrolmentPsid("");
+      setSecondEnrolmentChallanId("");
       setSecondEnrolmentChallanStatus(null);
     }
 
@@ -332,7 +332,7 @@ const AdmissionResult = () => {
 
     const challanNumber = challanObj?.challanId || null;
     if (challanNumber && challanNumber !== null) {
-      setPsid(`267200309${challanNumber}`);
+      setChallanId(`${challanNumber}`);
     }
 
     // Only show challan status if there is a challan object
@@ -356,9 +356,9 @@ const AdmissionResult = () => {
     }
   }, [hasOnlineChallan, onlineChallanStatus]);
 
-  // Reset psidJustGenerated when user switches to another tab or on mount
+  // Reset challanIdJustGenerated when user switches to another tab or on mount
   useEffect(() => {
-    setPsidJustGenerated(false);
+    setchallanIdJustGenerated(false);
   }, []);
 
   const modalOverlayStyle = {
@@ -485,10 +485,10 @@ const AdmissionResult = () => {
     fontSize: "1rem",
   };
 
-  // Copy PSID to clipboard
-  const handleCopyPsid = () => {
-    if (psid) {
-      navigator.clipboard.writeText(psid);
+  // Copy Challan ID to clipboard
+  const handleCopyChallanId = () => {
+    if (challanId) {
+      navigator.clipboard.writeText(challanId);
     }
   };
 
@@ -626,7 +626,7 @@ const AdmissionResult = () => {
         return;
       }
 
-      const baseUrl = process.env.REACT_APP_API_URL || "https://national-web-backend.onrender.com";
+      const baseUrl = process.env.REACT_APP_API_URL || "https://backend.neip.org.pk";
       const fileUrl = `${baseUrl}/uploads/${fileName}`;
       const a = document.createElement("a");
       a.href = fileUrl;
@@ -948,7 +948,7 @@ const AdmissionResult = () => {
                         aria-controls="pills-home"
                         aria-selected="true"
                         onClick={() => {
-                          setPaymentMethod("psid");
+                          setPaymentMethod("challanId");
                         }}
                       >
                         <div className="d-flex align-items-start gap-2">
@@ -956,7 +956,7 @@ const AdmissionResult = () => {
                             <i className="fa-solid fa-wallet"></i>
                           </div>
                           <div className="ms-3 text-start">
-                            <h4>Consumer Number / PSID</h4>
+                            <h4>Consumer Number / Challan ID</h4>
                             <p>
                               Pay using Online Mobile Banking or mobile wallet
                               using 1 Biller
@@ -1010,18 +1010,18 @@ const AdmissionResult = () => {
                         >
                           {/* <h5>
                           Follow these steps to complete your payment using
-                          PSID:
+                          Challan ID:
                         </h5>
                         <ol>
                           <li>
                             <span className="fw-semibold">
-                              Click on "Generate PSID"
+                              Click on "Generate Challan ID"
                             </span>{" "}
-                            to generate your unique PSID number.
+                            to generate your unique Challan ID number.
                           </li>
                           <li>
                             <span className="fw-semibold">
-                              Once the PSID is generated, copy the PSID
+                              Once the Challan ID is generated, copy the Challan ID
                             </span>{" "}
                             by clicking the copy icon.
                           </li>
@@ -1145,7 +1145,7 @@ const AdmissionResult = () => {
                                       </li>
                                       <li>
                                         Enter the 1Bill Consumer/Invoice Number
-                                        (usually 12–15 digits)
+                                        (usually 12â€“15 digits)
                                       </li>
                                       <li>
                                         The system will fetch and display the
@@ -1195,7 +1195,7 @@ const AdmissionResult = () => {
                                         Enter the 1Bill invoice/consumer number
                                       </li>
                                       <li>
-                                        Tap "Fetch Bill" — details will appear
+                                        Tap "Fetch Bill" â€” details will appear
                                       </li>
                                       <li>
                                         Confirm the amount and service provider
@@ -1256,30 +1256,30 @@ const AdmissionResult = () => {
                             </div>
                           </div>
                           <div>
-                            {onlinePsid && (
+                            {onlineChallanId && (
                               <div
                                 className="alert alert-info d-flex align-items-center justify-content-between"
                                 style={{ marginBottom: 16 }}
                               >
                                 <div>
-                                  <strong>Your PSID:</strong>{" "}
+                                  <strong>Your Challan ID:</strong>{" "}
                                   <span
                                     style={{
                                       fontFamily: "monospace",
                                       fontSize: "1.1em",
                                     }}
                                   >
-                                    {onlinePsid}
+                                    {onlineChallanId}
                                   </span>
                                 </div>
                                 <button
                                   className="btn btn-sm btn-outline-success ms-3"
                                   onClick={() => {
-                                    if (onlinePsid) {
-                                      navigator.clipboard.writeText(onlinePsid);
+                                    if (onlineChallanId) {
+                                      navigator.clipboard.writeText(onlineChallanId);
                                     }
                                   }}
-                                  title="Copy PSID"
+                                  title="Copy Challan ID"
                                 >
                                   <i className="fa fa-copy"></i>
                                 </button>
@@ -1304,8 +1304,8 @@ const AdmissionResult = () => {
                               <>
                                 <i className="fas fa-download"></i>{" "}
                                 {hasOnlineChallan
-                                  ? "PSID Already Generated"
-                                  : "Generate PSID"}
+                                  ? "Challan ID Already Generated"
+                                  : "Generate Challan ID"}
                               </>
                             )}
                           </button>
@@ -1370,7 +1370,7 @@ const AdmissionResult = () => {
                           <i className="fa-solid fa-wallet"></i>
                         </div>
                         <div className="ms-3">
-                          <h4>Consumer Number / PSID</h4>
+                          <h4>Consumer Number / Challan ID</h4>
                           <p>
                             Pay using Online Mobile Banking or mobile wallet
                             using 1 Biller
@@ -1530,7 +1530,7 @@ const AdmissionResult = () => {
               <div style={modalContentStyle}>
                 <div style={modalHeaderStyle}>
                   <h5 style={modalTitleStyle}>
-                    Official Notice – NEIP
+                    Official Notice â€“ NEIP
                   </h5>
                   <button
                     type="button"
@@ -1987,7 +1987,7 @@ const AdmissionResult = () => {
                         aria-controls="pills-home-2nd"
                         aria-selected="true"
                         onClick={() => {
-                          setPaymentMethod("psid");
+                          setPaymentMethod("challanId");
                         }}
                       >
                         <div className="d-flex align-items-start gap-2">
@@ -1995,7 +1995,7 @@ const AdmissionResult = () => {
                             <i className="fa-solid fa-wallet"></i>
                           </div>
                           <div className="ms-3 text-start">
-                            <h4>Consumer Number / PSID</h4>
+                            <h4>Consumer Number / Challan ID</h4>
                             <p>
                               Pay using Online Mobile Banking or mobile wallet
                               using 1 Biller
@@ -2158,7 +2158,7 @@ const AdmissionResult = () => {
                                       </li>
                                       <li>
                                         Enter the 1Bill Consumer/Invoice
-                                        Number (usually 12–15 digits)
+                                        Number (usually 12â€“15 digits)
                                       </li>
                                       <li>
                                         The system will fetch and display the
@@ -2210,7 +2210,7 @@ const AdmissionResult = () => {
                                         number
                                       </li>
                                       <li>
-                                        Tap "Fetch Bill" — details will appear
+                                        Tap "Fetch Bill" â€” details will appear
                                       </li>
                                       <li>
                                         Confirm the amount and service
@@ -2275,32 +2275,32 @@ const AdmissionResult = () => {
                             </div>
                           </div>
                           <div>
-                            {secondEnrolmentPsid && (
+                            {secondEnrolmentChallanId && (
                               <div
                                 className="alert alert-info d-flex align-items-center justify-content-between"
                                 style={{ marginBottom: 16 }}
                               >
                                 <div>
-                                  <strong>Your PSID:</strong>{" "}
+                                  <strong>Your Challan ID:</strong>{" "}
                                   <span
                                     style={{
                                       fontFamily: "monospace",
                                       fontSize: "1.1em",
                                     }}
                                   >
-                                    {secondEnrolmentPsid}
+                                    {secondEnrolmentChallanId}
                                   </span>
                                 </div>
                                 <button
                                   className="btn btn-sm btn-outline-success ms-3"
                                   onClick={() => {
-                                    if (secondEnrolmentPsid) {
+                                    if (secondEnrolmentChallanId) {
                                       navigator.clipboard.writeText(
-                                        secondEnrolmentPsid
+                                        secondEnrolmentChallanId
                                       );
                                     }
                                   }}
-                                  title="Copy PSID"
+                                  title="Copy Challan ID"
                                 >
                                   <i className="fa fa-copy"></i>
                                 </button>
@@ -2327,8 +2327,8 @@ const AdmissionResult = () => {
                               <>
                                 <i className="fas fa-download"></i>{" "}
                                 {hasSecondEnrolmentChallan
-                                  ? "PSID Already Generated"
-                                  : "Generate PSID"}
+                                  ? "Challan ID Already Generated"
+                                  : "Generate Challan ID"}
                               </>
                             )}
                           </button>
@@ -2410,3 +2410,4 @@ const AdmissionResult = () => {
 };
 
 export default AdmissionResult;
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getUserProfile, downloadChallan, verifyChallanStatus } from "../api/user";
 import { useModal } from "../context/ModalContext";
@@ -63,6 +63,30 @@ const StudentDashboard = () => {
         }
     };
 
+    const [downloading, setDownloading] = useState(false);
+
+    const handleDownloadChallan = async () => {
+        if (downloading) return;
+        setDownloading(true);
+        try {
+            const response = await downloadChallan();
+            if (response.data.status === "success") {
+                const BASE_URL = process.env.REACT_APP_API_URL || "https://backend.neip.org.pk";
+                const fileUrl = response.data.data.fileUrl;
+                const fullUrl = `${BASE_URL}${fileUrl}`;
+                window.open(fullUrl, '_blank');
+                showSuccess("Challan downloaded successfully!");
+            } else {
+                showError("Failed to download challan.");
+            }
+        } catch (error) {
+            console.error("Download error:", error);
+            showError("Failed to download challan. Please try again.");
+        } finally {
+            setDownloading(false);
+        }
+    };
+
 
     if (loading) {
         return (
@@ -88,7 +112,7 @@ const StudentDashboard = () => {
                         <div className="d-flex flex-column flex-md-row justify-content-between align-items-center bg-white p-4 rounded-4 shadow-sm border-start border-4 gap-3 text-center text-md-start" style={{ borderColor: primaryGreen }}>
                             <div>
                                 <h1 className="fs-3 fw-bold mb-1" style={{ color: darkBlue }}>Welcome back, {student?.fullName}</h1>
-                                <p className="text-muted mb-0 fw-medium small">Candidate Portal • NEIP – National E-Commerce & Incubation Program</p>
+                                <p className="text-muted mb-0 fw-medium small">Candidate Portal â€¢ NEIP â€“ National E-Commerce & Incubation Program</p>
                             </div>
                             <button onClick={logout} className="btn btn-outline-danger rounded-pill px-4 fw-semibold w-100 w-md-auto">
                                 <i className="fas fa-sign-out-alt me-2"></i>Sign Out
@@ -166,7 +190,7 @@ const StudentDashboard = () => {
                                                 <div className="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style={{ width: '50px', height: '50px', minWidth: '50px' }}>
                                                     <i className="fas fa-trophy fa-lg"></i>
                                                 </div>
-                                                <h2 className="fw-bold m-0" style={{ color: primaryGreen }}>Congratulations! You’ve Successfully Passed the Admission Test</h2>
+                                                <h2 className="fw-bold m-0" style={{ color: primaryGreen }}>Congratulations! Youâ€™ve Successfully Passed the Admission Test</h2>
                                             </div>
 
                                             <p className="fs-5 text-dark mb-4" style={{ lineHeight: '1.6', opacity: 0.9 }}>
@@ -178,14 +202,14 @@ const StudentDashboard = () => {
 
                                             <div className="p-3 rounded-3 bg-success-subtle border border-success-subtle mb-4">
                                                 <p className="fw-bold text-success mb-0">
-                                                    <i className="fas fa-rocket me-2"></i> You’re just one step away from receiving your Startup Card!
+                                                    <i className="fas fa-rocket me-2"></i> Youâ€™re just one step away from receiving your Startup Card!
                                                 </p>
                                             </div>
                                         </div>
                                         <div className="col-lg-4">
                                             <div className="bg-white p-4 rounded-4 shadow-sm border border-light h-100">
                                                 <h5 className="fw-bold mb-3 d-flex align-items-center gap-2" style={{ color: darkBlue }}>
-                                                    <span className="text-warning">⚡</span> Benefits of the Startup Card:
+                                                    <span className="text-warning">âš¡</span> Benefits of the Startup Card:
                                                 </h5>
                                                 <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
                                                     {[
@@ -338,19 +362,34 @@ const StudentDashboard = () => {
                                                                 {isPaid ? "PAYMENT VERIFIED" : "PENDING PAYMENT"}
                                                             </span>
                                                             {!isPaid && (
-                                                                <button
-                                                                    onClick={handleVerifyPayment}
-                                                                    disabled={verifying}
-                                                                    className="btn btn-sm btn-light rounded-pill px-3 fw-bold shadow-sm"
-                                                                    style={{ height: "35px", border: "1px solid rgba(255,255,255,0.3)" }}
-                                                                >
-                                                                    {verifying ? (
-                                                                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                                                                    ) : (
-                                                                        <i className="fas fa-sync-alt me-2"></i>
-                                                                    )}
-                                                                    Verify Status
-                                                                </button>
+                                                                <>
+                                                                    <button
+                                                                        onClick={handleVerifyPayment}
+                                                                        disabled={verifying}
+                                                                        className="btn btn-sm btn-light rounded-pill px-3 fw-bold shadow-sm"
+                                                                        style={{ height: "35px", border: "1px solid rgba(255,255,255,0.3)" }}
+                                                                    >
+                                                                        {verifying ? (
+                                                                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                        ) : (
+                                                                            <i className="fas fa-sync-alt me-2"></i>
+                                                                        )}
+                                                                        Verify Status
+                                                                    </button>
+                                                                    <button
+                                                                        onClick={handleDownloadChallan}
+                                                                        disabled={downloading}
+                                                                        className="btn btn-sm btn-outline-light rounded-pill px-3 fw-bold shadow-sm"
+                                                                        style={{ height: "35px", border: "1px solid rgba(255,255,255,0.3)" }}
+                                                                    >
+                                                                        {downloading ? (
+                                                                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                        ) : (
+                                                                            <i className="fas fa-download me-2"></i>
+                                                                        )}
+                                                                        Download Challan
+                                                                    </button>
+                                                                </>
                                                             )}
                                                         </div>
                                                     </div>
@@ -375,12 +414,12 @@ const StudentDashboard = () => {
 
                                                             <div className="position-relative" style={{ zIndex: 1 }}>
                                                                 <div className="small fw-bold text-uppercase mb-2 text-white" style={{ letterSpacing: "2px", fontSize: "0.7rem" }}>
-                                                                    Payment Reference
+                                                                    Challan Number
                                                                 </div>
                                                                 <div className="fs-2 fw-bold text-white font-monospace mb-2" style={{ letterSpacing: "4px", textShadow: "0 2px 4px rgba(0,0,0,0.2)" }}>
-                                                                    {challans?.challans && challans.challans.length > 0
+                                                                    {String(challans?.challans && challans.challans.length > 0
                                                                         ? (challans.challans.find(c => !c.secondEnrollChallan)?.challanId || student?.challanNumber || "PENDING")
-                                                                        : (student?.challanNumber || "PENDING")}
+                                                                        : (student?.challanNumber || "PENDING")).replace(/^/, '')}
                                                                 </div>
                                                                 <div className="d-inline-flex align-items-center gap-2 bg-success bg-opacity-75 px-3 py-1 rounded-pill small fw-bold shadow-sm border border-white border-opacity-25">
                                                                     <div className="pulse-dot me-1"></div>
@@ -396,8 +435,8 @@ const StudentDashboard = () => {
                                             </div>
                                         </div>
 
-                                        {/* National Program PSID Section */}
-                                        {profile?.nationalPsid && (
+                                        {/* National Program Challan ID Section */}
+                                        {profile?.nationalChallanId && (
                                             <div className="mt-3 p-3 rounded-4 bg-white border shadow-sm">
                                                 <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
                                                     <div className="d-flex align-items-center gap-3">
@@ -405,17 +444,17 @@ const StudentDashboard = () => {
                                                             <i className="fas fa-id-card fa-lg"></i>
                                                         </div>
                                                         <div>
-                                                            <h6 className="mb-0 fw-bold" style={{ color: darkBlue }}>National Program PSID</h6>
+                                                            <h6 className="mb-0 fw-bold" style={{ color: darkBlue }}>National Program Challan ID</h6>
                                                             <small className="text-muted">Required for flagship benefit eligibility</small>
                                                         </div>
                                                     </div>
                                                     <div className="bg-light px-4 py-2 rounded-3 text-center border">
-                                                        <div className="x-small fw-bold text-muted text-uppercase" style={{ letterSpacing: "1px" }}>Official PSID</div>
-                                                        <div className="fw-bold fs-5 font-monospace text-dark">{profile.nationalPsid.challanNumber}</div>
+                                                        <div className="x-small fw-bold text-muted text-uppercase" style={{ letterSpacing: "1px" }}>Official Challan ID</div>
+                                                        <div className="fw-bold fs-5 font-monospace text-dark">{profile.nationalChallanId.challanNumber}</div>
                                                     </div>
                                                     <div className="d-flex align-items-center gap-2">
-                                                        <span className={`badge rounded-pill px-3 py-2 ${profile.nationalPsid.status === 'paid' ? 'bg-success' : 'bg-warning text-dark'}`}>
-                                                            {profile.nationalPsid.status.toUpperCase()}
+                                                        <span className={`badge rounded-pill px-3 py-2 ${profile.nationalChallanId.status === 'paid' ? 'bg-success' : 'bg-warning text-dark'}`}>
+                                                            {profile.nationalChallanId.status.toUpperCase()}
                                                         </span>
                                                     </div>
                                                 </div>
@@ -597,3 +636,4 @@ const StudentDashboard = () => {
 };
 
 export default StudentDashboard;
+

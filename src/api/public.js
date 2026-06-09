@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://national-web-backend.onrender.com/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL ? `${process.env.REACT_APP_API_URL}/api` : 'https://backend.neip.org.pk/api';
 
 export const applyForScholarship = async (formData) => {
   const response = await axios.post(`${API_BASE_URL}/scholarship/apply`, formData, {

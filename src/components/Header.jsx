@@ -595,8 +595,9 @@ const Header = () => {
             gap: 6px !important;
           }
           .nav-logo {
-            height: clamp(30px, 8vw, 45px);
-            max-width: 140px;
+            height: clamp(28px, 6vw, 40px);
+            max-width: 120px;
+            margin-top: 4px;
           }
           .header-spacer {
             height: 60px;
@@ -610,6 +611,11 @@ const Header = () => {
            }
            .header-actions {
               gap: 4px !important;
+           }
+           .nav-logo {
+              height: clamp(24px, 5vw, 32px);
+              max-width: 100px;
+              margin-top: 3px;
            }
         }
       `}</style>

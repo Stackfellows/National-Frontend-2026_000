@@ -2,7 +2,7 @@
 import { logDOM } from "@testing-library/dom";
 import axios from "axios";
 
-const BASE_URL = process.env.REACT_APP_API_URL || "https://national-web-backend.onrender.com";
+const BASE_URL = process.env.REACT_APP_API_URL || "https://backend.neip.org.pk";
 
 const invoke = async ({ url, method = "GET", data = null, headers = {} }) => {
   try {
